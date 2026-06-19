@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prateek Gupta — Full Stack Developer</title>
+<meta name="description" content="Full Stack Developer building end-to-end web applications — React, Node.js, TypeScript, MongoDB and beyond."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── Fixed animated background canvas ── -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- ── Cursor dot ── -->
+<!-- <div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="project">
+  <span class="project-index">04</span>
+  <div class="project-content">
+    <h3>Parkzone</h3>
+    <p>
+      Smart parking management platform using AI/ML for real-time slot
+      allocation, QR-based vehicle entry/exit, and predictive analytics
+      through an admin dashboard.
+    </p>
+    <div class="project-tags">
+      <span>AI/ML</span>
+      <span>Python</span>
+      <span>Node.js</span>
+      <span>MongoDB</span>
+      <span>Computer Vision</span>
+    </div>
+  </div>
+</div> -->
+
+
+<!--      NAV BAR  -->
+
+<nav id="nav" role="navigation" aria-label="Main">
+  <div class="nav-pill">
+    <a href="#hero" class="nav-logo">PG</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://drive.google.com/file/d/1rmKte7ROWeNIGhkRe4ovpobypf14IvMT/view?usp=sharing" class="nav-cta">
+      Resume
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </a>
+    <button class="nav-hamburger" aria-label="Open menu" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ====================================================
+     HERO
+     ==================================================== -->
+<section id="hero" aria-label="Introduction">
+
+  <!-- Photo — large editorial, fades into dark bg on right side -->
+  <div class="hero-photo-bg">
+    <img src="prateek.png" alt="Prateek Gupta" loading="eager"/>
+  </div>
+
+  <div class="container">
+    <div class="hero-eyebrow reveal">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="label">Available for opportunities</span>
+    </div>
+    <h1>
+      <div class="hero-name reveal reveal-delay-1">Prateek <em>Gupta</em></div>
+      <div class="hero-role reveal reveal-delay-2">Full <span class="accent-word">Stack</span> Developer</div>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc reveal reveal-delay-3">
+        I build <strong>end-to-end web applications</strong> — from thoughtfully designed
+        interfaces to resilient backend systems. I care about performance,
+        maintainability, and products that <strong>feel as good as they work</strong>.
+      </p>
+      <div class="hero-actions reveal reveal-delay-4">
+        <a href="#projects" class="btn-primary">
+          View work
+          <svg class="arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 11L11 1M11 1H2M11 1V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="https://github.com/prateekoke" class="btn-ghost" target="_blank" rel="noopener">
+          GitHub →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="label">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ====================================================
+     MARQUEE
+     ==================================================== -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">React</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Node.js</span><span class="marquee-sep"></span>
+    <span class="marquee-item">TypeScript</span><span class="marquee-sep"></span>
+    <span class="marquee-item">MongoDB</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Next.js</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Redux</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Socket.io</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Redis</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Express</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Tailwind</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Firebase</span><span class="marquee-sep"></span>
+    <span class="marquee-item">WebSockets</span><span class="marquee-sep"></span>
+    <span class="marquee-item">React</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Node.js</span><span class="marquee-sep"></span>
+    <span class="marquee-item">TypeScript</span><span class="marquee-sep"></span>
+    <span class="marquee-item">MongoDB</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Next.js</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Redux</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Socket.io</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Redis</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Express</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Tailwind</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Firebase</span><span class="marquee-sep"></span>
+    <span class="marquee-item">WebSockets</span><span class="marquee-sep"></span>
+  </div>
+</div>
+
+<!-- ====================================================
+     ABOUT
+     ==================================================== -->
+<section id="about" aria-label="About">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left">
+        <p class="section-num label reveal">01 — About</p>
+        <h2 class="reveal reveal-delay-1">
+          Engineering<br/>meets <em>design<br/>thinking.</em>
+        </h2>
+        <p class="about-text reveal reveal-delay-2">
+          I'm a <strong>full stack developer</strong> based in Kanpur, UP — currently pursuing a
+          BCA at Galgotias University (graduating 2026). I started writing code because I
+          wanted to <strong>build things that people actually use</strong>.
+        </p>
+        <p class="about-text reveal reveal-delay-3">
+          Today I specialise in <strong>React-driven frontends</strong> and <strong>Node/Express backends</strong>,
+          with a growing interest in real-time systems, scalable architecture, and ML-powered
+          features. I care about the 20 ms that make an interface feel fast and the data
+          model that makes a codebase last.
+        </p>
+      </div>
+      <div class="about-right">
+        <!-- Photo — editorial portrait, right column -->
+        <div class="photo-frame reveal reveal-delay-1">
+          <img src="prateek.png" alt="Prateek Gupta — Full Stack Developer" loading="lazy"/>
+          <div class="photo-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="about-stats reveal reveal-delay-2">
+          <div class="stat-item">
+            <div class="stat-num" data-count="4">0</div>
+            <div class="stat-label">Shipped projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-count="8.1">0</div>
+            <div class="stat-label">CGPA (BCA)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2+</div>
+            <div class="stat-label">Years of building</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Technologies used</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SKILLS
+     ==================================================== -->
+<section id="skills" aria-label="Technical skills">
+  <div class="container">
+    <div class="skills-header">
+      <div>
+        <p class="label reveal">02 — Skills</p>
+        <h2 class="reveal reveal-delay-1">The full <em>toolkit.</em></h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-label">Frontend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Redux</span>
+          <span class="skill-tag">Tailwind</span>
+          <span class="skill-tag">Bootstrap</span>
+          <span class="skill-tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-1">
+        <div class="skill-group-label">Backend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Redis</span>
+          <span class="skill-tag">Message Queues</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-2">
+        <div class="skill-group-label">Real-time &amp; Infra</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Socket.io</span>
+          <span class="skill-tag">WebSockets</span>
+          <span class="skill-tag">Git &amp; GitHub</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Vercel</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-label">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">C / C++</span>
+          <span class="skill-tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-1">
+        <div class="skill-group-label">Currently exploring</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">System Design</span>
+          <span class="skill-tag">Microservices</span>
+          <span class="skill-tag">Docker</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-2">
+        <div class="skill-group-label">Soft skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Problem-solving</span>
+          <span class="skill-tag">Self-driven</span>
+          <span class="skill-tag">UI/UX aware</span>
+          <span class="skill-tag">Fast learner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     PROJECTS
+     ==================================================== -->
+<section id="projects" aria-label="Projects">
+  <div class="container">
+    <div class="projects-header">
+      <div>
+        <p class="label reveal">03 — Work</p>
+        <h2 class="reveal reveal-delay-1">Selected <em>projects.</em></h2>
+      </div>
+      <a href="https://github.com/prateekoke" class="btn-ghost reveal" target="_blank" rel="noopener">
+        View all on GitHub →
+      </a>
+    </div>
+    <div class="project-list">
+      <a href="https://parkzone-nine.vercel.app/" target="_blank" rel="noopener"
+         class="project-item reveal" aria-label="Park Zone project">
+        <span class="project-num serif">01</span>
+        <div class="project-info">
+          <div class="project-title">Park Zone</div>
+          <p class="project-desc">a modern, user-friendly parking management system that provides real-time slot availability tracking across multiple zones and floors & comprehensive admin controls. Built with React and localStorage, it delivers fast, responsive, and intuitive interface to manage parking operations efficiently.</p>
+          <div class="project-tags">
+            <span class="project-tag">localStorage</span>
+            <span class="project-tag">React</span>
+            <span class="project-tag">React Hooks</span>
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">ML</span>
+          </div>
+        </div>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://news-flow-kappa.vercel.app/" target="_blank" rel="noopener"
+         class="project-item reveal" aria-label="News Flow project">
+        <span class="project-num serif">02</span>
+        <div class="project-info">
+          <div class="project-title">News Flow</div>
+          <p class="project-desc">A personalised news curation platform that learns what matters to you. ML-powered recommendations surface relevant stories; a React/Redux frontend makes reading feel effortless.</p>
+          <div class="project-tags">
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">React</span>
+            <span class="project-tag">MongoDB</span>
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">ML</span>
+          </div>
+        </div>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://web-code-compiler.vercel.app/" target="_blank" rel="noopener"
+         class="project-item reveal reveal-delay-1" aria-label="Web Compiler project">
+        <span class="project-num serif">02</span>
+        <div class="project-info">
+          <div class="project-title">Web Compiler</div>
+          <p class="project-desc">A browser-based IDE letting developers write, test, and debug HTML/CSS/JS without leaving the tab. Redux handles predictable state across editor panes; TypeScript keeps the codebase honest.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Redux</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+        </div>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://k72-ten-iota.vercel.app/" target="_blank" rel="noopener"
+         class="project-item reveal reveal-delay-2" aria-label="K-72 project">
+        <span class="project-num serif">03</span>
+        <div class="project-info">
+          <div class="project-title">K-72 (Clone)</div>
+          <p class="project-desc">A cinematic recreation driven by GSAP animations — staggered reveals, page transitions, and hover-reactive project cards coordinated via React Context and React Router.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">GSAP</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Node.js</span>
+          </div>
+        </div>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     EXPERIENCE / EDUCATION
+     ==================================================== -->
+<section id="experience" aria-label="Education and background">
+  <div class="container">
+    <p class="label reveal" style="margin-bottom:48px">04 — Background</p>
+    <div class="exp-grid">
+      <div class="exp-col">
+        <h3 class="reveal">Education</h3>
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-period">Oct 2023 – Jun 2026</div>
+          <div class="timeline-title">Bachelor of Computer Applications</div>
+          <div class="timeline-sub">Galgotias University, Greater Noida</div>
+          <div class="timeline-detail">CGPA 8.1 · Focus on software development, data structures, and web technologies.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-period">Apr 2022 – Apr 2023</div>
+          <div class="timeline-title">Class XII — PCM</div>
+          <div class="timeline-sub">SSDEC School, Kanpur</div>
+          <div class="timeline-detail">83.6% · Physics, Chemistry, Mathematics.</div>
+        </div>
+      </div>
+      <div class="exp-col">
+        <h3 class="reveal">What I'm building toward</h3>
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-period">Now</div>
+          <div class="timeline-title">Full Stack Engineer role</div>
+          <div class="timeline-sub">Open to internships &amp; full-time</div>
+          <div class="timeline-detail">Looking for a team where I can contribute to real products, work across the stack, and keep growing fast.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-period">Ongoing</div>
+          <div class="timeline-title">Open-source &amp; side projects</div>
+          <div class="timeline-sub">GitHub — prateekoke</div>
+          <div class="timeline-detail">Actively shipping projects, exploring real-time systems, and building an ML-powered news platform.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-period">Interests</div>
+          <div class="timeline-title">System design · UI/UX awareness</div>
+          <div class="timeline-sub">Engineering with intention</div>
+          <div class="timeline-detail">I believe the best engineers understand design, and the best products come from people who care about both.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     CONTACT
+     ==================================================== -->
+<section id="contact" aria-label="Contact">
+  <div class="container">
+    <div class="contact-inner">
+      <p class="label reveal" style="margin-bottom:24px">05 — Let's talk</p>
+      <h2 class="contact-super reveal reveal-delay-1">
+        Ready when<br/><em>you are.</em>
+      </h2>
+      <p class="contact-sub reveal reveal-delay-2">
+        Whether you're hiring, collaborating, or just curious — my inbox is open.
+        I reply within 24 hours.
+      </p>
+      <div class="contact-links reveal reveal-delay-3">
+        <a href="mailto:prateekgupta0392@gmail.com" class="contact-link primary">
+          prateekgupta0392@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/prateek-gupta-78965326a" class="contact-link secondary" target="_blank" rel="noopener">
+          LinkedIn ↗
+        </a>
+        <a href="https://github.com/prateekoke" class="contact-link secondary" target="_blank" rel="noopener">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     FOOTER
+     ==================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Prateek Gupta. Designed &amp; built with intention.</span>
+      <ul class="footer-links">
+        <li><a href="tel:8840197323">+91 88401 97323</a></li>
+        <li><a href="https://github.com/prateekoke" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+
+<!-- PERF PATCH -->
+<script>
+(() => {
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(!ticking){
+      requestAnimationFrame(()=>ticking=false);
+      ticking=true;
+    }
+  },{passive:true});
+})();
+</script>
+
+</body>
+</html>
