@@ -314,6 +314,19 @@
 })();
 
 
+  /* ============================================================
+     NAV HEIGHT CSS VAR — keep CSS synced with runtime nav height
+     ============================================================ */
+  function updateNavHeightVar() {
+    const nav = document.getElementById('nav');
+    if (!nav) return;
+    const h = nav.offsetHeight || 72;
+    document.documentElement.style.setProperty('--nav-height', h + 'px');
+  }
+  window.addEventListener('load', updateNavHeightVar);
+  window.addEventListener('resize', updateNavHeightVar);
+
+
 /* ============================================================
    SCROLL REVEAL
    ============================================================ */
