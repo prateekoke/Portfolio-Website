@@ -8,33 +8,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia%2C serif' font-size='13' font-weight='700' fill='%235b6cf9'%3EPG%3C/text%3E%3C/svg%3E"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia%2C serif' font-size='13' font-weight='700' fill='%235b6cf9'%3EPG%3C/text%3E%3C/svg%3E"/>
+<meta property="og:title" content="Prateek Gupta — Full Stack Developer"/>
+<meta property="og:description" content="Full Stack Developer building end-to-end web applications — React, Node.js, TypeScript, MongoDB. Open to SDE internships &amp; full-time roles."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://portfolio-website-prateekoke.vercel.app/"/>
+<meta property="og:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Prateek Gupta — Full Stack Developer"/>
+<meta name="twitter:description" content="Full Stack Developer building end-to-end web applications — React, Node.js, TypeScript, MongoDB."/>
+<meta name="twitter:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.png"/>
+<meta name="theme-color" content="#06060a"/>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
+
+<!-- ── Fixed animated background canvas ── -->
+<!-- ── Scroll progress bar ── -->
+<div id="scroll-progress" aria-hidden="true"></div>
 
 <!-- ── Fixed animated background canvas ── -->
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <!-- ── Cursor dot ── -->
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="project">
-  <span class="project-index">04</span>
-  <div class="project-content">
-    <h3>Parkzone</h3>
-    <p>
-      Smart parking management platform using AI/ML for real-time slot
-      allocation, QR-based vehicle entry/exit, and predictive analytics
-      through an admin dashboard.
-    </p>
-    <div class="project-tags">
-      <span>AI/ML</span>
-      <span>Python</span>
-      <span>Node.js</span>
-      <span>MongoDB</span>
-      <span>Computer Vision</span>
-    </div>
-  </div>
-</div>
 
 
 <!--      NAV BAR  -->
@@ -43,11 +43,11 @@
   <div class="nav-pill">
     <a href="#hero" class="nav-logo">PG</a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#skills" data-nav="skills">Skills</a></li>
+      <li><a href="#projects" data-nav="projects">Projects</a></li>
+      <li><a href="#experience" data-nav="experience">Education</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
     <a href="https://drive.google.com/file/d/1TPM_RB1WsPJZEs4BPhsrrx9Myh89MJ2e/view?usp=sharing" class="nav-cta">
       Resume
@@ -177,7 +177,7 @@
             <div class="stat-label">Years of building</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">15+</div>
+            <div class="stat-num">18+</div>
             <div class="stat-label">Technologies used</div>
           </div>
         </div>
@@ -283,12 +283,12 @@
         <span class="project-num serif">01</span>
         <div class="project-info">
           <div class="project-title">Park Zone</div>
-          <p class="project-desc">a modern, user-friendly parking management system that provides real-time slot availability tracking across multiple zones and floors & comprehensive admin controls. Built with React and localStorage, it delivers fast, responsive, and intuitive interface to manage parking operations efficiently.</p>
+          <p class="project-desc">Real-time parking management system with multi-zone slot tracking, QR-based vehicle entry/exit, and a comprehensive admin dashboard. Built to handle concurrent slot state across floors with a fast, responsive React interface.</p>
           <div class="project-tags">
-            <span class="project-tag">localStorage</span>
             <span class="project-tag">React</span>
-            <span class="project-tag">React Hooks</span>
             <span class="project-tag">Node.js</span>
+            <span class="project-tag">MongoDB</span>
+            <span class="project-tag">Computer Vision</span>
             <span class="project-tag">ML</span>
           </div>
         </div>
@@ -299,7 +299,7 @@
         <span class="project-num serif">02</span>
         <div class="project-info">
           <div class="project-title">News Flow</div>
-          <p class="project-desc">A personalised news curation platform that learns what matters to you. ML-powered recommendations surface relevant stories; a React/Redux frontend makes reading feel effortless.</p>
+          <p class="project-desc">A full-stack personalised news platform where ML recommendations learn your reading preferences over time. TypeScript-first codebase with a React/Redux frontend, Node.js API layer, and MongoDB — built for speed and relevance.</p>
           <div class="project-tags">
             <span class="project-tag">TypeScript</span>
             <span class="project-tag">React</span>
@@ -312,10 +312,10 @@
       </a>
       <a href="https://web-code-compiler.vercel.app/" target="_blank" rel="noopener"
          class="project-item reveal reveal-delay-1" aria-label="Web Compiler project">
-        <span class="project-num serif">02</span>
+        <span class="project-num serif">03</span>
         <div class="project-info">
           <div class="project-title">Web Compiler</div>
-          <p class="project-desc">A browser-based IDE letting developers write, test, and debug HTML/CSS/JS without leaving the tab. Redux handles predictable state across editor panes; TypeScript keeps the codebase honest.</p>
+          <p class="project-desc">Browser-based IDE for writing, testing, and debugging HTML/CSS/JS in a single tab — eliminating context switching. Redux manages multi-pane editor state predictably; TypeScript enforces reliability across the entire codebase.</p>
           <div class="project-tags">
             <span class="project-tag">React</span>
             <span class="project-tag">TypeScript</span>
@@ -327,10 +327,10 @@
       </a>
       <a href="https://k72-ten-iota.vercel.app/" target="_blank" rel="noopener"
          class="project-item reveal reveal-delay-2" aria-label="K-72 project">
-        <span class="project-num serif">03</span>
+        <span class="project-num serif">04</span>
         <div class="project-info">
           <div class="project-title">K-72 (Clone)</div>
-          <p class="project-desc">A cinematic recreation driven by GSAP animations — staggered reveals, page transitions, and hover-reactive project cards coordinated via React Context and React Router.</p>
+          <p class="project-desc">Cinematic agency website clone demonstrating advanced animation engineering — GSAP-driven staggered reveals, smooth page transitions, and hover-reactive cards. React Context + React Router coordinate navigation state and route-aware styling across the experience.</p>
           <div class="project-tags">
             <span class="project-tag">React</span>
             <span class="project-tag">GSAP</span>
@@ -406,9 +406,14 @@
         I reply within 24 hours.
       </p>
       <div class="contact-links reveal reveal-delay-3">
-        <a href="mailto:prateekgupta0392@gmail.com" class="contact-link primary">
-          prateekgupta0392@gmail.com
-        </a>
+        <div class="contact-email-row">
+          <a href="mailto:prateekgupta0392@gmail.com" class="contact-link primary">
+            prateekgupta0392@gmail.com
+            <button class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address" title="Copy email">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 10V2.5A.5.5 0 0 1 2.5 2H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </button>
+          </a>
+        </div>
         <a href="https://linkedin.com/in/prateek-gupta-78965326a" class="contact-link secondary" target="_blank" rel="noopener">
           LinkedIn ↗
         </a>

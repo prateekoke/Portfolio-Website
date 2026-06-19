@@ -395,3 +395,99 @@ if (window.matchMedia('(max-width:600px)').matches) {
     t.style.animationDuration = '18s';
   });
 }
+
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+(function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+
+  let rafPending = false;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+    rafPending = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+
+  // Set initial state
+  updateProgress();
+})();
+
+
+/* ============================================================
+   COPY EMAIL BUTTON
+   ============================================================ */
+(function initCopyEmail() {
+  const btn = document.getElementById('copyEmailBtn');
+  if (!btn) return;
+
+  btn.addEventListener('click', async (e) => {
+    e.preventDefault(); // prevent the mailto link firing
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText('prateekgupta0392@gmail.com');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = 'prateekgupta0392@gmail.com';
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 7l3 3 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 10V2.5A.5.5 0 0 1 2.5 2H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+    }, 2200);
+  });
+})();
+
+
+/* ============================================================
+   NAV ACTIVE SECTION HIGHLIGHT — IntersectionObserver
+   ============================================================ */
+(function initActiveNav() {
+  const navLinks = document.querySelectorAll('.nav-links a[data-nav]');
+  if (!navLinks.length) return;
+
+  const sections = ['about', 'skills', 'projects', 'experience', 'contact']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          if (a.dataset.nav === id) {
+            a.classList.add('nav-active');
+          } else {
+            a.classList.remove('nav-active');
+          }
+        });
+      }
+    });
+  }, {
+    rootMargin: '-40% 0px -50% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(s => observer.observe(s));
+})();

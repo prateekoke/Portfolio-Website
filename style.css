@@ -258,10 +258,9 @@ nav.scrolled .nav-links { gap: 22px; }
    HERO
    ============================================================ */
 #hero {
-  /* Make the hero fit the viewport while reserving space for the fixed nav.
-     Keep the background image in place, but move text content downward.
-     This preserves the image layout and avoids covering the face too early. */
-  min-height: calc(100vh - var(--nav-height) - 40px);
+  /* Hero must fill exactly 100vh so the marquee strip is fully below the fold
+     and only revealed when the user begins scrolling. */
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -570,4 +569,75 @@ footer { padding:32px 0; border-top:1px solid rgba(255,255,255,0.05); background
   .contact-links          { flex-direction:column; align-items:center; }
   .hero-photo-bg          { width:70%; opacity:0.32; }
   nav.scrolled .nav-pill  { max-width: calc(100vw - 40px); }
+}
+
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #3b4fd4 0%,
+    #5b6cf9 40%,
+    #7b8cff 75%,
+    #a0aaff 100%
+  );
+  z-index: 9999;
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 12px rgba(91, 108, 249, 0.7), 0 0 4px rgba(91, 108, 249, 0.5);
+  transition: width 0.05s linear;
+  pointer-events: none;
+}
+
+
+/* ============================================================
+   COPY EMAIL BUTTON — icon-only, sits inside the email link
+   ============================================================ */
+.contact-email-row .contact-link.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(240, 237, 230, 0.2);
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(17, 16, 16, 0.719);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.copy-email-btn:hover {
+  border-color: rgba(91, 108, 249, 0.6);
+  color: #f0ede6;
+  background: rgba(91, 108, 249, 0.12);
+}
+.copy-email-btn.copied {
+  border-color: rgba(80, 200, 140, 0.6);
+  color: rgba(80, 200, 140, 0.9);
+  background: rgba(80, 200, 140, 0.08);
+}
+
+
+/* ============================================================
+   NAV ACTIVE LINK
+   ============================================================ */
+.nav-links a[data-nav] {
+  transition: color 0.2s;
+}
+.nav-links a[data-nav].nav-active {
+  color: #f0ede6;
 }
