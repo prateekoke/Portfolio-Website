@@ -513,6 +513,7 @@ if (window.matchMedia('(max-width:600px)').matches) {
   overlay.setAttribute('aria-hidden', 'true');
   overlay.innerHTML = `
     <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">✕</button>
+
     <nav class="mobile-nav">
       <a href="#about"      class="mobile-nav-link" data-mobile-nav><span class="link-inner">About</span></a>
       <a href="#skills"     class="mobile-nav-link" data-mobile-nav><span class="link-inner">Skills</span></a>
@@ -520,10 +521,20 @@ if (window.matchMedia('(max-width:600px)').matches) {
       <a href="#experience" class="mobile-nav-link" data-mobile-nav><span class="link-inner">Education</span></a>
       <a href="#contact"    class="mobile-nav-link" data-mobile-nav><span class="link-inner">Contact</span></a>
     </nav>
-    <a href="https://drive.google.com/file/d/1TPM_RB1WsPJZEs4BPhsrrx9Myh89MJ2e/view?usp=sharing"
-       class="mobile-resume-link" target="_blank" rel="noopener">
-      Resume ↗
-    </a>
+
+    <div class="mobile-menu-footer">
+      <a href="https://drive.google.com/file/d/1TPM_RB1WsPJZEs4BPhsrrx9Myh89MJ2e/view?usp=sharing"
+         class="mobile-resume-link" target="_blank" rel="noopener">
+        Resume ↗
+      </a>
+      <div class="mobile-menu-social">
+        <a href="https://github.com/prateekoke" target="_blank" rel="noopener">GitHub</a>
+        <div class="divider" aria-hidden="true"></div>
+        <a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener">LinkedIn</a>
+        <div class="divider" aria-hidden="true"></div>
+        <a href="mailto:prateekgupta0392@gmail.com">Email</a>
+      </div>
+    </div>
   `;
   document.body.appendChild(overlay);
 
@@ -549,9 +560,32 @@ if (window.matchMedia('(max-width:600px)').matches) {
 
   document.getElementById('mobileMenuClose').addEventListener('click', closeMenu);
 
-  // Close on any nav link tap
+  // Close on any nav link tap — then scroll to target after overlay fades
   overlay.querySelectorAll('[data-mobile-nav]').forEach(link => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', (e) => {
+      e.preventDefault(); // stop instant native jump
+
+      const href = link.getAttribute('href');
+      const targetId = href ? href.replace('#', '') : null;
+
+      closeMenu();
+
+      // Wait for overlay fade (350ms) before scrolling
+      setTimeout(() => {
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (!targetEl) return;
+
+        if (typeof lenis !== 'undefined' && lenis) {
+          lenis.scrollTo(targetEl, {
+            offset: -80,
+            duration: 1.4,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          });
+        } else {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 380); // slightly after the 350ms overlay transition
+    });
   });
 
   // Close on overlay background tap
