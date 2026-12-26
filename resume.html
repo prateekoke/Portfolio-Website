@@ -7,7 +7,7 @@
   <style>
     @page {
       size: A4;
-      margin: 8mm 10mm;
+      margin: 9mm 11mm;
     }
 
     * {
@@ -18,9 +18,9 @@
 
     body {
       font-family: "Times New Roman", Georgia, serif;
-      font-size: 9.4pt;
-      line-height: 1.28;
-      color: #111111;
+      font-size: 9.9pt;
+      line-height: 1.40;
+      color: #000000;
       background: #06060a;
     }
 
@@ -38,20 +38,20 @@
 
     .toolbar a,
     .toolbar button {
-      background: #2b59ff;
-      color: #ffffff;
-      border: none;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
       border-radius: 6px;
       padding: 7px 14px;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
     }
 
     .toolbar a.back-link {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #f0ede6;
     }
 
@@ -61,74 +61,82 @@
       min-height: 297mm;
       margin: 12px auto 28px;
       background: #ffffff;
-      padding: 8mm 10mm;
+      color: #000000;
+      padding: 9mm 11mm;
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
     }
 
     .header-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      border-bottom: 1.5px solid #000000;
-      padding-bottom: 4px;
-      margin-bottom: 4px;
+      padding-bottom: 3px;
     }
 
     .name {
-      font-size: 16pt;
+      font-size: 18pt;
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
+      color: #000000;
+      line-height: 1.05;
     }
 
     .contact-right {
       text-align: right;
-      font-size: 8.8pt;
-      line-height: 1.3;
+      font-size: 9pt;
+      line-height: 1.35;
+      color: #000000;
     }
 
     .header-links {
-      font-size: 8.8pt;
-      margin-bottom: 5px;
-      display: flex;
-      justify-content: space-between;
+      font-size: 9.1pt;
+      padding: 3px 0 6px;
+      border-top: 1.5px solid #000000;
+      margin-top: 2px;
+      color: #000000;
     }
 
     .page a {
-      color: #0b57d0;
-      text-decoration: underline;
+      color: #000000;
+      text-decoration: none;
     }
 
     .cv-table {
       width: 100%;
       border-collapse: collapse;
-      border: 1px solid #000000;
+      border: 1.2px solid #000000;
     }
 
     .section-header td {
-      background: #d9d9d9;
+      background: #e5e5e5;
+      color: #000000;
       text-align: center;
       font-weight: 700;
-      font-size: 9.6pt;
+      font-size: 9.8pt;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 2.5px 6px;
-      border-top: 1px solid #000000;
+      letter-spacing: 0.45px;
+      padding: 3.8px 8px;
+      border-top: 1.2px solid #000000;
       border-bottom: 1px solid #000000;
     }
 
     .section-body td {
-      padding: 4px 7px;
+      padding: 6.8px 9.5px;
       border-bottom: 1px solid #000000;
       vertical-align: top;
+      background: #ffffff;
     }
 
     .sub-header-row td {
-      background: #f2f2f2;
+      background: #ffffff;
+      color: #000000;
       font-weight: 700;
-      padding: 2.5px 7px;
-      border-bottom: 1px solid #999999;
+      padding: 4.5px 9.5px;
       border-top: 1px solid #000000;
+      border-bottom: 1px solid #000000;
     }
 
     .role-grid {
@@ -136,6 +144,7 @@
       justify-content: space-between;
       align-items: baseline;
       width: 100%;
+      font-size: 9.8pt;
     }
 
     .role-grid .left { width: 34%; text-align: left; }
@@ -144,33 +153,68 @@
 
     ul.bullets {
       list-style-type: disc;
-      padding-left: 15px;
-      margin: 2px 0;
+      padding-left: 16px;
+      margin: 1px 0;
     }
 
     ul.bullets li {
-      margin-bottom: 2.5px;
+      margin-bottom: 4.5px;
       text-align: left;
     }
 
-    .skills-line { margin-bottom: 2px; }
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
 
     .inner-table {
       width: 100%;
       border-collapse: collapse;
     }
 
+    .inner-table th,
     .inner-table td {
       border: 1px solid #000000;
-      padding: 3px 6px;
+      padding: 5.5px 8.5px;
       vertical-align: top;
       text-align: left;
-      font-size: 9pt;
+      font-size: 9.5pt;
+      background: #ffffff;
+      color: #000000;
     }
 
-    .inner-table .col-left { width: 28%; font-weight: 700; }
-    .inner-table .col-mid { width: 58%; }
-    .inner-table .col-right { width: 14%; text-align: center; font-weight: 700; }
+    .inner-table th {
+      font-weight: 700;
+    }
+
+    .skills-table .sk-label {
+      width: 16%;
+      font-weight: 700;
+    }
+
+    .skills-table .sk-val {
+      width: 84%;
+    }
+
+    .edu-table .col-qual { width: 24%; font-weight: 700; }
+    .edu-table .col-inst { width: 52%; }
+    .edu-table .col-score { width: 24%; font-weight: 700; }
+
+    .proj-table .proj-label {
+      width: 22%;
+      font-weight: 700;
+    }
+
+    .proj-table .proj-val {
+      width: 78%;
+    }
+
+    .cv-footer {
+      text-align: center;
+      font-size: 8.8pt;
+      color: #000000;
+      padding-top: 8px;
+      margin-top: auto;
+    }
 
     @media screen and (max-width: 820px) {
       .toolbar {
@@ -207,9 +251,13 @@
         width: 100%;
         text-align: left;
       }
-      .inner-table .col-left { width: 34%; }
-      .inner-table .col-mid { width: 46%; }
-      .inner-table .col-right { width: 20%; }
+      .skills-table .sk-label,
+      .proj-table .proj-label { width: 30%; }
+      .skills-table .sk-val,
+      .proj-table .proj-val { width: 70%; }
+      .edu-table .col-qual { width: 28%; }
+      .edu-table .col-inst { width: 44%; }
+      .edu-table .col-score { width: 28%; }
     }
 
     @media print {
@@ -217,7 +265,7 @@
       .page {
         width: auto;
         max-width: none;
-        min-height: auto;
+        min-height: 274mm;
         margin: 0;
         padding: 0;
         box-shadow: none;
@@ -236,100 +284,88 @@
     <div class="header-top">
       <div class="name">PRATEEK GUPTA</div>
       <div class="contact-right">
-        <div><strong>E-mail:</strong> prateekgupta0392@gmail.com | <strong>Contact:</strong> +91-8840197323</div>
-        <div><strong>Location:</strong> Greater Noida, Delhi NCR</div>
+        <div>Greater Noida, Delhi NCR</div>
       </div>
     </div>
 
     <div class="header-links">
-      <div><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener noreferrer">linkedin.com/in/prateek-gupta-78965326a</a> &nbsp;|&nbsp; <strong>Portfolio:</strong> <a href="https://portfolio-website-prateekoke.vercel.app/" target="_blank" rel="noopener">portfolio-website-prateekoke.vercel.app</a></div>
+      <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener noreferrer">linkedin.com/in/prateek-gupta-78965326a</a> &nbsp;|&nbsp;
+      <strong>Portfolio:</strong> <a href="https://portfolio-website-prateekoke.vercel.app/" target="_blank" rel="noopener">portfolio-website-prateekoke.vercel.app</a>
     </div>
 
     <table class="cv-table">
       <tr class="section-header">
-        <td>SUMMARY</td>
+        <td>PROFESSIONAL SUMMARY</td>
       </tr>
       <tr class="section-body">
         <td>
-          BCA graduate (2026) and former Business Development Specialist with hands-on experience in B2B LinkedIn and cold email outreach, WordPress client landing pages, competitor research, and on-page SEO. Lifted LinkedIn acceptance from under 10% to 40%+ and email opens from ~20% to 55%+ after testing 6+ outreach sequences and running 6 active sequences. Looking to contribute in Business Development and Influencer / Growth Operations, while building hands-on experience in Social Media Strategy and Performance support.
+          BCA graduate (2026) and former Business Development Specialist with practical agency and remote experience across B2B LinkedIn and cold email outreach, WordPress client landing pages, competitor research, and on-page SEO. Lifted LinkedIn connection acceptance from &lt;10% to 40%+ and email open rates from ~20% to 55%+ after testing 6+ outreach sequence variations and circulating 6 active sequences. Looking to contribute across Business Development and Influencer / Growth Operations while building hands-on experience in Social Media Strategy and Performance support.
         </td>
       </tr>
 
       <tr class="section-header">
         <td>SKILLS &amp; TOOLS</td>
       </tr>
-      <tr class="section-body">
-        <td>
-          <div class="skills-line">
-            <strong>Core Experience:</strong> Cold Outreach (LinkedIn &amp; Email), Lead Generation, A/B Sequence Testing, Creator Research &amp; Shortlisting, Competitor &amp; Brand Research, Outreach Copy, WordPress &amp; Elementor, On-Page SEO, Excel / Google Sheets.
-          </div>
-          <div class="skills-line">
-            <strong>Actively Learning:</strong> Meta Ads Manager, Meta Ad Library, Google Analytics (GA4), Canva &amp; Figma.
-          </div>
+      <tr>
+        <td style="padding: 0;">
+          <table class="inner-table skills-table">
+            <tr>
+              <td class="sk-label">Skills</td>
+              <td class="sk-val">Business Development, Outbound Lead Generation, Cold Outreach (LinkedIn &amp; Email), A/B Sequence Testing, Creator Research &amp; Shortlisting, Competitor &amp; Brand Research, Outreach Copy, Landing Pages, On-Page SEO, Reply &amp; KPI Tracking.</td>
+            </tr>
+            <tr>
+              <td class="sk-label">Tools</td>
+              <td class="sk-val">Excel / Google Sheets, WordPress, Elementor, LinkedIn, Canva, Figma (Actively Learning: Meta Ads Manager, Meta Ad Library, Google Analytics GA4).</td>
+            </tr>
+            <tr>
+              <td class="sk-label">Soft Skills</td>
+              <td class="sk-val">Structured Execution, Analytical Problem-Solving, Stakeholder Communication, Consistent Follow-up, Fast Learner.</td>
+            </tr>
+          </table>
         </td>
       </tr>
 
       <tr class="section-header">
-        <td>EXPERIENCE</td>
+        <td>PROFESSIONAL EXPERIENCE</td>
       </tr>
       <tr class="sub-header-row">
         <td>
           <div class="role-grid">
             <span class="left">Leverage Remote</span>
             <span class="center">Business Development Specialist (Remote)</span>
-            <span class="right">Jul 2026 - Nov 2026</span>
+            <span class="right">Jul 2026 &ndash; Nov 2026</span>
           </div>
         </td>
       </tr>
       <tr class="section-body">
         <td>
           <ul class="bullets">
-            <li><strong>Built</strong> LinkedIn and cold email outreach workflows from scratch, generating <strong>30+ qualified leads</strong> and booking <strong>2-4 discovery calls</strong> in the opening month before iterating outreach across Jul-Nov 2026.</li>
-            <li><strong>Improved</strong> LinkedIn connection acceptance from <strong>&lt;10% to 40%+</strong> and email open rates from <strong>~20% to 55%+</strong> by testing <strong>6+ outreach sequence variations</strong> and circulating <strong>6 active sequences</strong> across ongoing outreach.</li>
-            <li><strong>Tracked</strong> weekly outreach metrics and adjusted personalization to improve reply consistency, reporting progress directly to leadership.</li>
+            <li><strong>Built</strong> B2B LinkedIn and cold email outreach workflows from scratch, generating 30+ qualified leads and booking 2&ndash;4 discovery calls in the opening month before continuing outbound outreach through Nov 2026.</li>
+            <li><strong>Improved</strong> LinkedIn connection acceptance from &lt;10% to 40%+ and email open rates from ~20% to 55%+ by testing 6+ outreach sequence variations and circulating 6 active sequences across ongoing campaigns.</li>
+            <li><strong>Tracked</strong> weekly open and reply patterns across tested messaging sequences, refining personalization and reporting progress directly to leadership.</li>
           </ul>
         </td>
       </tr>
 
       <tr class="section-header">
-        <td>INTERNSHIP</td>
+        <td>INTERNSHIP EXPERIENCE</td>
       </tr>
       <tr class="sub-header-row">
         <td>
           <div class="role-grid">
             <span class="left">The 10X Agency</span>
-            <span class="center">Web Dev &amp; Business Development Executive (Intern)</span>
-            <span class="right">May 2026 - Jun 2026</span>
+            <span class="center">Web Dev &amp; Business Development Executive</span>
+            <span class="right">May 2026 &ndash; Jun 2026</span>
           </div>
         </td>
       </tr>
       <tr class="section-body">
         <td>
           <ul class="bullets">
-            <li><strong>Worked on</strong> building responsive WordPress and Elementor landing pages for several real estate and interior design clients, structured to capture inquiries cleanly.</li>
-            <li><strong>Conducted</strong> market and competitor research to support client pitch decks and sharpen positioning.</li>
-            <li><strong>Supported</strong> lead-generation outreach targeting <strong>20+ local businesses</strong> with weak online presence.</li>
-            <li><strong>Applied</strong> on-page SEO basics across client web pages to improve indexing consistency and search visibility.</li>
-          </ul>
-        </td>
-      </tr>
-
-      <tr class="section-header">
-        <td>SELF-INITIATED LEARNING &amp; PRACTICE WORK</td>
-      </tr>
-      <tr class="sub-header-row">
-        <td>
-          <div class="role-grid">
-            <span class="left">Skincare Creator Check (18 Accounts)</span>
-            <span class="center">Influencer Research Practice</span>
-            <span class="right">Dec ’26</span>
-          </div>
-        </td>
-      </tr>
-      <tr class="section-body">
-        <td>
-          <ul class="bullets">
-            <li><strong>Manually checked 18 public Indian skincare Instagram accounts</strong> (shortlisting 7 based on visible likes, comment activity, and working contact links while filtering out low-interaction accounts, a previous brand #ad overlap, and 2 dead directory links).</li>
+            <li><strong>Worked</strong> on building responsive WordPress and Elementor landing pages for several real estate and interior design clients, structured clearly to capture incoming inquiries.</li>
+            <li><strong>Conducted</strong> market and competitor research to support client pitch decks and sharpen how services were positioned.</li>
+            <li><strong>Supported</strong> local lead-generation outreach targeting 20+ businesses with weak online visibility.</li>
+            <li><strong>Applied</strong> on-page SEO basics across client web assets to improve indexing consistency and search visibility.</li>
           </ul>
         </td>
       </tr>
@@ -339,21 +375,56 @@
       </tr>
       <tr>
         <td style="padding: 0;">
-          <table class="inner-table">
+          <table class="inner-table edu-table">
             <tr>
-              <td class="col-left">Bachelor of Computer Applications (BCA)</td>
-              <td class="col-mid">Galgotias University, Greater Noida &nbsp;|&nbsp; CGPA: <strong>8.1 / 10</strong></td>
-              <td class="col-right">2023 - 2026</td>
+              <th>Qualification</th>
+              <th>Institution</th>
+              <th>Period / Score</th>
             </tr>
             <tr>
-              <td class="col-left">Class XII (PCM)</td>
-              <td class="col-mid">SSDEC School, Kanpur &nbsp;|&nbsp; Score: <strong>83.6%</strong></td>
-              <td class="col-right">2022 - 2023</td>
+              <td class="col-qual">BCA</td>
+              <td class="col-inst">Galgotias University, Greater Noida</td>
+              <td class="col-score">2023 &ndash; 2026 | CGPA: 8.1</td>
+            </tr>
+            <tr>
+              <td class="col-qual">Class XII (PCM)</td>
+              <td class="col-inst">SSDEC School, Kanpur</td>
+              <td class="col-score">2023 | 83.6%</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <tr class="section-header">
+        <td>SELF-INITIATED WORK &amp; PROJECTS</td>
+      </tr>
+      <tr>
+        <td style="padding: 0;">
+          <table class="inner-table proj-table">
+            <tr>
+              <td class="proj-label">Influencer Research</td>
+              <td class="proj-val">
+                <ul class="bullets">
+                  <li><strong>Audited</strong> 18 public Indian skincare Instagram accounts manually to practice creator vetting (shortlisting 7 based on visible likes, comment activity, and working contact links while filtering low-interaction accounts, a prior #ad overlap, and 2 dead directory links).</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td class="proj-label">Portfolio Website</td>
+              <td class="proj-val">
+                <ul class="bullets">
+                  <li><strong>Designed</strong> and deployed a personal portfolio (<a href="https://portfolio-website-prateekoke.vercel.app/" target="_blank" rel="noopener">portfolio-website-prateekoke.vercel.app</a>) showcasing outbound outreach case notes, resume viewer, and creator research report.</li>
+                </ul>
+              </td>
             </tr>
           </table>
         </td>
       </tr>
     </table>
+
+    <div class="cv-footer">
+      Email: <a href="mailto:prateekgupta0392@gmail.com">prateekgupta0392@gmail.com</a> &nbsp;|&nbsp; Contact: +91-8840197323
+    </div>
   </div>
 </body>
 </html>
