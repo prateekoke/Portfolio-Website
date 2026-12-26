@@ -613,7 +613,7 @@ window.__scrollToCentered = function scrollToCentered(targetEl) {
       <div class="mobile-menu-social">
         <a href="tel:8840197323">Call</a>
         <div class="divider" aria-hidden="true"></div>
-        <a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/prateekoke/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <div class="divider" aria-hidden="true"></div>
         <a href="mailto:prateekgupta0392@gmail.com">Email</a>
       </div>
