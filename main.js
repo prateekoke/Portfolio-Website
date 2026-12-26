@@ -1251,7 +1251,7 @@ window.__scrollToCentered = function scrollToCentered(targetEl) {
       metrics: [
         { val: '30+', label: 'Leads (month 1 launch)' },
         { val: '40%+', label: 'LinkedIn acceptance (from <10%)' },
-        { val: '55%+', label: 'Email open rate (from ~20%)' },
+        { val: '60%', label: 'Email open rate (from 15%)' },
         { val: '6+', label: 'Sequences tested (6 active)' },
       ],
       points: [
