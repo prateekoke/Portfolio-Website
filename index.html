@@ -3,44 +3,46 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Prateek Gupta — Full Stack Developer</title>
-<meta name="description" content="Full Stack Developer building end-to-end web applications — React, Node.js, TypeScript, MongoDB and beyond."/>
+<title>Prateek Gupta | BD, Influencer Ops &amp; Growth</title>
+<meta name="description" content="Business Development Specialist and BCA graduate open to BD, influencer operations, and growth roles. Experience in B2B outreach, WordPress landing pages, and creator research."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia%2C serif' font-size='13' font-weight='700' fill='%235b6cf9'%3EPG%3C/text%3E%3C/svg%3E"/>
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia%2C serif' font-size='13' font-weight='700' fill='%235b6cf9'%3EPG%3C/text%3E%3C/svg%3E"/>
-<meta property="og:title" content="Prateek Gupta — Full Stack Developer"/>
-<meta property="og:description" content="Full Stack Developer building end-to-end web applications — React, Node.js, TypeScript, MongoDB. Open to SDE internships &amp; full-time roles."/>
+<meta property="og:title" content="Prateek Gupta | BD, Influencer Ops &amp; Growth"/>
+<meta property="og:description" content="Business Development Specialist and BCA graduate open to BD, influencer operations, and growth roles across outreach, landing pages, and creator research."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://portfolio-website-prateekoke.vercel.app/"/>
 <meta property="og:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.png"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
+<meta property="og:image:width" content="1390"/>
+<meta property="og:image:height" content="1322"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Prateek Gupta — Full Stack Developer"/>
-<meta name="twitter:description" content="Full Stack Developer building end-to-end web applications — React, Node.js, TypeScript, MongoDB."/>
+<meta name="twitter:title" content="Prateek Gupta | BD, Influencer Ops &amp; Growth"/>
+<meta name="twitter:description" content="Business Development Specialist and BCA graduate open to BD, influencer operations, and growth roles across outreach, landing pages, and creator research."/>
 <meta name="twitter:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.png"/>
 <meta name="theme-color" content="#06060a"/>
-<!-- ── Motion libraries ── -->
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<link rel="preload" as="image" href="prateek.webp" type="image/webp"/>
+<!-- Motion libraries (deferred for faster first paint) -->
+<script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="main.js"></script>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
-<!-- ── Fixed animated background canvas ── -->
-<!-- ── Scroll progress bar ── -->
+<!-- Fixed animated background canvas -->
+<!-- Scroll progress bar -->
 <div id="scroll-progress" aria-hidden="true"></div>
 
-<!-- ── Fixed animated background canvas ── -->
+<!-- Fixed animated background canvas -->
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<!-- ── Scroll position label ── -->
+<!-- Scroll position label -->
 <div id="scroll-label" aria-hidden="true">Scroll</div>
 
-<!-- ── Cursor dot ── -->
+<!-- Cursor dot -->
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 
@@ -53,10 +55,10 @@
       <li><a href="#about" data-nav="about">About</a></li>
       <li><a href="#skills" data-nav="skills">Skills</a></li>
       <li><a href="#projects" data-nav="projects">Projects</a></li>
-      <li><a href="#experience" data-nav="experience">Education</a></li>
+      <li><a href="#experience" data-nav="experience">Background</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
-    <a href="https://drive.google.com/file/d/14xh-yzJywuhIUqohGSD4Rl0yD1KssjFS/view?usp=sharing" class="nav-cta">
+    <a href="./resume.html" class="nav-cta" target="_blank" rel="noopener">
       Resume
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </a>
@@ -71,33 +73,35 @@
      ==================================================== -->
 <section id="hero" aria-label="Introduction">
 
-  <!-- Photo — large editorial, fades into dark bg on right side -->
+  <!-- Editorial portrait fading into dark bg on right side -->
   <div class="hero-photo-bg">
-    <img src="prateek.png" alt="Prateek Gupta" loading="eager"/>
+    <picture>
+      <source srcset="prateek.webp" type="image/webp"/>
+      <img src="prateek.png" alt="Prateek Gupta" width="1390" height="1322" loading="eager" fetchpriority="high" decoding="async"/>
+    </picture>
   </div>
 
   <div class="container">
     <div class="hero-eyebrow">
       <span class="dot" aria-hidden="true"></span>
-      <span class="label">Available for opportunities</span>
+      <span class="label">Open to BD, influencer &amp; growth roles</span>
     </div>
     <h1>
       <div class="hero-name">Prateek <em>Gupta</em></div>
-      <div class="hero-role">Full <span class="accent-word">Stack</span> Developer</div>
+      <div class="hero-role">Growth <span class="accent-word">&amp;</span> Marketing</div>
     </h1>
     <div class="hero-bottom">
       <p class="hero-desc">
-        I build <strong>end-to-end web applications</strong> — from thoughtfully designed
-        interfaces to resilient backend systems. I care about performance,
-        maintainability, and products that <strong>feel as good as they work</strong>.
+        I work on <strong>B2B outreach, creator research, and landing pages</strong> that bring in real leads.
+        I care about clear messaging, honest testing, and digital work that <strong>helps brands grow</strong>.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn-primary" data-magnetic>
           View work
           <svg class="arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 11L11 1M11 1H2M11 1V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </a>
-        <a href="https://github.com/prateekoke" class="btn-ghost" data-magnetic target="_blank" rel="noopener">
-          GitHub →
+        <a href="https://linkedin.com/in/prateek-gupta-78965326a" class="btn-ghost" data-magnetic target="_blank" rel="noopener noreferrer">
+          LinkedIn →
         </a>
       </div>
     </div>
@@ -114,30 +118,30 @@
      ==================================================== -->
 <div class="marquee-section" aria-hidden="true">
   <div class="marquee-track">
-    <span class="marquee-item">React</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Node.js</span><span class="marquee-sep"></span>
-    <span class="marquee-item">TypeScript</span><span class="marquee-sep"></span>
-    <span class="marquee-item">MongoDB</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Next.js</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Redux</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Socket.io</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Redis</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Express</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Tailwind</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Firebase</span><span class="marquee-sep"></span>
-    <span class="marquee-item">WebSockets</span><span class="marquee-sep"></span>
-    <span class="marquee-item">React</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Node.js</span><span class="marquee-sep"></span>
-    <span class="marquee-item">TypeScript</span><span class="marquee-sep"></span>
-    <span class="marquee-item">MongoDB</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Next.js</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Redux</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Socket.io</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Redis</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Express</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Tailwind</span><span class="marquee-sep"></span>
-    <span class="marquee-item">Firebase</span><span class="marquee-sep"></span>
-    <span class="marquee-item">WebSockets</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Business Development</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Cold Outreach</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Creator Research</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Landing Pages</span><span class="marquee-sep"></span>
+    <span class="marquee-item">On-Page SEO</span><span class="marquee-sep"></span>
+    <span class="marquee-item">A/B Testing</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Pitch Research</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Reply Tracking</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Lead Generation</span><span class="marquee-sep"></span>
+    <span class="marquee-item">WordPress</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Google Sheets</span><span class="marquee-sep"></span>
+    <span class="marquee-item">UI/UX Basics</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Business Development</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Cold Outreach</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Creator Research</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Landing Pages</span><span class="marquee-sep"></span>
+    <span class="marquee-item">On-Page SEO</span><span class="marquee-sep"></span>
+    <span class="marquee-item">A/B Testing</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Pitch Research</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Reply Tracking</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Lead Generation</span><span class="marquee-sep"></span>
+    <span class="marquee-item">WordPress</span><span class="marquee-sep"></span>
+    <span class="marquee-item">Google Sheets</span><span class="marquee-sep"></span>
+    <span class="marquee-item">UI/UX Basics</span><span class="marquee-sep"></span>
   </div>
 </div>
 
@@ -148,44 +152,46 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-left">
-        <p class="section-num label reveal">01 — About</p>
+        <p class="section-num label reveal">01 / About</p>
         <h2>
-          Engineering<br/>meets <em>design<br/>thinking.</em>
+          Outreach<br/>meets <em>creative<br/>thinking.</em>
         </h2>
         <p class="about-text reveal reveal-delay-2">
-          I'm a <strong>full stack developer</strong> based in Kanpur, UP — currently pursuing a
-          BCA at Galgotias University (graduating 2026). I started writing code because I
-          wanted to <strong>build things that people actually use</strong>.
+          I'm a <strong>business development and digital marketing</strong> graduate from Kanpur, UP, having
+          completed my BCA at Galgotias University in Greater Noida in 2026. Building websites
+          made me curious about what actually happens after a site launches: <strong>how brands get attention and turn it into inquiries</strong>.
         </p>
         <p class="about-text reveal reveal-delay-3">
-          Today I specialise in <strong>React-driven frontends</strong> and <strong>Node/Express backends</strong>,
-          with a growing interest in real-time systems, scalable architecture, and ML-powered
-          features. I care about the 20 ms that make an interface feel fast and the data
-          model that makes a codebase last.
+          Over the past year, I worked on <strong>B2B cold outreach at Leverage Remote</strong> and interned at
+          <strong>The 10X Agency</strong> building client landing pages, researching competitors for pitches, and supporting
+          local lead-gen campaigns. I have a solid grasp of the fundamentals and I'm looking to join an agency team in <strong>Business Development or Influencer &amp; Growth Operations</strong>, while building hands-on experience in social strategy and paid ads.
         </p>
       </div>
       <div class="about-right">
-        <!-- Photo — editorial portrait, right column -->
+        <!-- Editorial portrait, right column -->
         <div class="photo-frame reveal reveal-delay-1">
-          <img src="prateek.png" alt="Prateek Gupta — Full Stack Developer" loading="lazy"/>
+          <picture>
+            <source srcset="prateek.webp" type="image/webp"/>
+            <img src="prateek.png" alt="Prateek Gupta portrait" width="1390" height="1322" loading="lazy" decoding="async"/>
+          </picture>
           <div class="photo-overlay" aria-hidden="true"></div>
         </div>
         <div class="about-stats reveal reveal-delay-2">
           <div class="stat-item">
-            <div class="stat-num" data-count="4">0</div>
-            <div class="stat-label">Shipped projects</div>
+            <div class="stat-num" data-count="30">0</div>
+            <div class="stat-label">Leads in month 1</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">55%+</div>
+            <div class="stat-label">Email open rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Sequences tested</div>
           </div>
           <div class="stat-item">
             <div class="stat-num" data-count="8.1">0</div>
-            <div class="stat-label">CGPA (BCA)</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">2+</div>
-            <div class="stat-label">Years of building</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">18+</div>
-            <div class="stat-label">Technologies used</div>
+            <div class="stat-label">CGPA (BCA ’26)</div>
           </div>
         </div>
       </div>
@@ -196,74 +202,73 @@
 <!-- ====================================================
      SKILLS
      ==================================================== -->
-<section id="skills" aria-label="Technical skills">
+<section id="skills" aria-label="Marketing and business development skills">
   <div class="container">
     <div class="skills-header">
       <div>
-        <p class="label reveal">02 — Skills</p>
-        <h2>The full <em>toolkit.</em></h2>
+        <p class="label reveal">02 / Skills</p>
+        <h2>What I work <em>with.</em></h2>
       </div>
     </div>
     <div class="skills-grid">
       <div class="skill-group reveal">
-        <div class="skill-group-label">Frontend</div>
+        <div class="skill-group-label">Business Development</div>
         <div class="skill-tags">
-          <span class="skill-tag">React</span>
-          <span class="skill-tag">Next.js</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">Redux</span>
-          <span class="skill-tag">Tailwind</span>
-          <span class="skill-tag">Bootstrap</span>
-          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">Cold Email</span>
+          <span class="skill-tag">LinkedIn Outreach</span>
+          <span class="skill-tag">Lead Research</span>
+          <span class="skill-tag">Discovery Calls</span>
+          <span class="skill-tag">Follow-ups</span>
         </div>
       </div>
       <div class="skill-group reveal reveal-delay-1">
-        <div class="skill-group-label">Backend</div>
+        <div class="skill-group-label">Creator &amp; Pitch Work</div>
         <div class="skill-tags">
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">Express</span>
-          <span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">MongoDB</span>
-          <span class="skill-tag">Firebase</span>
-          <span class="skill-tag">Redis</span>
-          <span class="skill-tag">Message Queues</span>
+          <span class="skill-tag">Creator Research</span>
+          <span class="skill-tag">Creator Outreach</span>
+          <span class="skill-tag">Outreach Copy</span>
+          <span class="skill-tag">Competitor Research</span>
+          <span class="skill-tag">Brand Research</span>
         </div>
       </div>
       <div class="skill-group reveal reveal-delay-2">
-        <div class="skill-group-label">Real-time &amp; Infra</div>
+        <div class="skill-group-label">Web &amp; Landing Pages</div>
         <div class="skill-tags">
-          <span class="skill-tag">Socket.io</span>
-          <span class="skill-tag">WebSockets</span>
-          <span class="skill-tag">Git &amp; GitHub</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">Elementor</span>
+          <span class="skill-tag">Landing Pages</span>
+          <span class="skill-tag">On-Page SEO</span>
+          <span class="skill-tag">HTML &amp; CSS</span>
         </div>
       </div>
       <div class="skill-group reveal">
-        <div class="skill-group-label">Languages</div>
+        <div class="skill-group-label">Tracking &amp; Execution</div>
         <div class="skill-tags">
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">C / C++</span>
-          <span class="skill-tag">Java</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">Reply Tracking</span>
+          <span class="skill-tag">Google Sheets</span>
+          <span class="skill-tag">Pitch Research</span>
+          <span class="skill-tag">Weekly Reporting</span>
         </div>
       </div>
       <div class="skill-group reveal reveal-delay-1">
-        <div class="skill-group-label">Currently exploring</div>
+        <div class="skill-group-label">Currently learning</div>
         <div class="skill-tags">
-          <span class="skill-tag">Machine Learning</span>
-          <span class="skill-tag">System Design</span>
-          <span class="skill-tag">Microservices</span>
-          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Meta Ads Manager</span>
+          <span class="skill-tag">Meta Ad Library</span>
+          <span class="skill-tag">Google Analytics</span>
+          <span class="skill-tag">Influencer Campaigns</span>
+          <span class="skill-tag">Social Content Basics</span>
         </div>
       </div>
       <div class="skill-group reveal reveal-delay-2">
-        <div class="skill-group-label">Soft skills</div>
+        <div class="skill-group-label">How I work</div>
         <div class="skill-tags">
-          <span class="skill-tag">Problem-solving</span>
+          <span class="skill-tag">Consistent</span>
           <span class="skill-tag">Self-driven</span>
-          <span class="skill-tag">UI/UX aware</span>
           <span class="skill-tag">Fast learner</span>
+          <span class="skill-tag">UI/UX aware</span>
+          <span class="skill-tag">Takes ownership</span>
         </div>
       </div>
     </div>
@@ -273,76 +278,59 @@
 <!-- ====================================================
      PROJECTS
      ==================================================== -->
-<section id="projects" aria-label="Projects">
+<section id="projects" aria-label="Selected work and case studies">
   <div class="container">
     <div class="projects-header">
       <div>
-        <p class="label reveal">03 — Work</p>
-        <h2>Selected <em>projects.</em></h2>
+        <p class="label reveal">03 / Work</p>
+        <h2>Selected <em>work.</em></h2>
       </div>
-      <a href="https://github.com/prateekoke" class="btn-ghost reveal" target="_blank" rel="noopener">
-        View all on GitHub →
+      <a href="https://linkedin.com/in/prateek-gupta-78965326a" class="btn-ghost reveal" target="_blank" rel="noopener noreferrer">
+        Connect on LinkedIn →
       </a>
     </div>
     <div class="project-list">
-      <a href="https://parkzone-nine.vercel.app/" data-magnetic target="_blank" rel="noopener"
-         class="project-item reveal" aria-label="Park Zone project">
+      <a href="#case-outbound" data-case="outbound" data-magnetic
+         class="project-item reveal" aria-label="Outbound Lead Generation at Leverage Remote">
         <span class="project-num serif"><span>01</span></span>
         <div class="project-info">
-          <div class="project-title">Park Zone</div>
-          <p class="project-desc">Real-time parking management system with multi-zone slot tracking, QR-based vehicle entry/exit, and a comprehensive admin dashboard. Built to handle concurrent slot state across floors with a fast, responsive React interface.</p>
+          <div class="project-title">Outbound Lead Generation (Leverage Remote)</div>
+          <p class="project-desc">Built LinkedIn and cold email outreach from scratch (Jul to Nov 2026): brought in 30+ qualified leads and 2 to 4 discovery calls in the opening month, testing 6+ outreach sequence variations to finalize 6 active sequences that lifted LinkedIn acceptance from under 10% to 40%+ and email opens from ~20% to 55%+.</p>
           <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">MongoDB</span>
-            <span class="project-tag">Computer Vision</span>
-            <span class="project-tag">ML</span>
+            <span class="project-tag">Business Development</span>
+            <span class="project-tag">Cold Outreach</span>
+            <span class="project-tag">A/B Testing</span>
+            <span class="project-tag">LinkedIn &amp; Email</span>
           </div>
         </div>
         <span class="project-arrow" aria-hidden="true">↗</span>
       </a>
-      <a href="https://news-flow-kappa.vercel.app/" data-magnetic target="_blank" rel="noopener"
-         class="project-item reveal" aria-label="News Flow project">
+      <a href="#case-agency" data-case="agency" data-magnetic
+         class="project-item reveal" aria-label="Client Websites and Lead Gen at The 10X Agency">
         <span class="project-num serif"><span>02</span></span>
         <div class="project-info">
-          <div class="project-title">News Flow</div>
-          <p class="project-desc">A full-stack personalised news platform where ML recommendations learn your reading preferences over time. TypeScript-first codebase with a React/Redux frontend, Node.js API layer, and MongoDB — built for speed and relevance.</p>
+          <div class="project-title">Client Landing Pages &amp; Lead Gen (The 10X Agency)</div>
+          <p class="project-desc">Worked on building responsive WordPress and Elementor landing pages for several real estate and interior design clients to capture inquiries cleanly. Also ran competitor research for client pitch decks, supported outreach to 20+ local businesses, and fixed basic on-page SEO.</p>
           <div class="project-tags">
-            <span class="project-tag">TypeScript</span>
-            <span class="project-tag">React</span>
-            <span class="project-tag">MongoDB</span>
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">ML</span>
+            <span class="project-tag">WordPress</span>
+            <span class="project-tag">Landing Pages</span>
+            <span class="project-tag">Competitor Research</span>
+            <span class="project-tag">Lead Gen</span>
+            <span class="project-tag">On-Page SEO</span>
           </div>
         </div>
         <span class="project-arrow" aria-hidden="true">↗</span>
       </a>
-      <a href="https://web-code-compiler.vercel.app/" data-magnetic target="_blank" rel="noopener"
-         class="project-item reveal reveal-delay-1" aria-label="Web Compiler project">
+      <a href="./docs/skincare-creator-check.pdf" target="_blank" rel="noopener" data-magnetic
+         class="project-item reveal reveal-delay-1" aria-label="Skincare Creator Research Notes PDF">
         <span class="project-num serif"><span>03</span></span>
         <div class="project-info">
-          <div class="project-title">Web Compiler</div>
-          <p class="project-desc">Browser-based IDE for writing, testing, and debugging HTML/CSS/JS in a single tab — eliminating context switching. Redux manages multi-pane editor state predictably; TypeScript enforces reliability across the entire codebase.</p>
+          <div class="project-title">Skincare Creator Research Notes (18 Accounts Checked)</div>
+          <p class="project-desc">Personal beginner practice checking 18 public Indian skincare Instagram accounts manually (7 shortlisted, 5 backup, 4 rejected, 2 unavailable links) using visible engagement and working contacts instead of follower size alone. Click to view the 1-page PDF.</p>
           <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">TypeScript</span>
-            <span class="project-tag">Redux</span>
-            <span class="project-tag">JavaScript</span>
-          </div>
-        </div>
-        <span class="project-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="https://k72-ten-iota.vercel.app/" data-magnetic target="_blank" rel="noopener"
-         class="project-item reveal reveal-delay-2" aria-label="K-72 project">
-        <span class="project-num serif"><span>04</span></span>
-        <div class="project-info">
-          <div class="project-title">K-72 (Clone)</div>
-          <p class="project-desc">Cinematic agency website clone demonstrating advanced animation engineering — GSAP-driven staggered reveals, smooth page transitions, and hover-reactive cards. React Context + React Router coordinate navigation state and route-aware styling across the experience.</p>
-          <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">GSAP</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">Node.js</span>
+            <span class="project-tag">View Notes PDF ↗</span>
+            <span class="project-tag">Personal Practice</span>
+            <span class="project-tag">18 Creators Checked</span>
           </div>
         </div>
         <span class="project-arrow" aria-hidden="true">↗</span>
@@ -354,44 +342,38 @@
 <!-- ====================================================
      EXPERIENCE / EDUCATION
      ==================================================== -->
-<section id="experience" aria-label="Education and background">
+<section id="experience" aria-label="Experience and education">
   <div class="container">
-    <p class="label reveal" style="margin-bottom:48px">04 — Background</p>
+    <p class="label reveal" style="margin-bottom:48px">04 / Background</p>
     <div class="exp-grid">
       <div class="exp-col">
-        <h3>Education</h3>
+        <h3>Experience</h3>
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-period">Jul 2026 – Nov 2026</div>
+          <div class="timeline-title">Business Development Specialist</div>
+          <div class="timeline-sub">Leverage Remote · Canada (Remote)</div>
+          <div class="timeline-detail">Set up LinkedIn and cold email outreach from scratch, generating 30+ leads in month 1 while testing 6+ sequence variations to run 6 active sequences through Nov 2026 at 55%+ email open rates and 40%+ LinkedIn acceptance.</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-period">May 2026 – Jun 2026</div>
+          <div class="timeline-title">Web Dev &amp; Business Development Executive</div>
+          <div class="timeline-sub">The 10X Agency (Internship)</div>
+          <div class="timeline-detail">Worked on building responsive WordPress and Elementor landing pages for several real estate and interior design clients, helped research competitors for client pitches, and supported outreach to 20+ local businesses.</div>
+        </div>
+      </div>
+      <div class="exp-col">
+        <h3>Education &amp; Focus</h3>
         <div class="timeline-item reveal reveal-delay-1">
           <div class="timeline-period">Oct 2023 – Jun 2026</div>
           <div class="timeline-title">Bachelor of Computer Applications</div>
           <div class="timeline-sub">Galgotias University, Greater Noida</div>
-          <div class="timeline-detail">CGPA 8.1 · Focus on software development, data structures, and web technologies.</div>
+          <div class="timeline-detail">CGPA 8.1 · Strong foundation in analytical problem-solving, web basics, and structured execution.</div>
         </div>
         <div class="timeline-item reveal reveal-delay-2">
-          <div class="timeline-period">Apr 2022 – Apr 2023</div>
-          <div class="timeline-title">Class XII — PCM</div>
-          <div class="timeline-sub">SSDEC School, Kanpur</div>
-          <div class="timeline-detail">83.6% · Physics, Chemistry, Mathematics.</div>
-        </div>
-      </div>
-      <div class="exp-col">
-        <h3>What I'm building toward</h3>
-        <div class="timeline-item reveal reveal-delay-1">
           <div class="timeline-period">Now</div>
-          <div class="timeline-title">Full Stack Engineer role</div>
-          <div class="timeline-sub">Open to internships &amp; full-time</div>
-          <div class="timeline-detail">Looking for a team where I can contribute to real products, work across the stack, and keep growing fast.</div>
-        </div>
-        <div class="timeline-item reveal reveal-delay-2">
-          <div class="timeline-period">Ongoing</div>
-          <div class="timeline-title">Open-source &amp; side projects</div>
-          <div class="timeline-sub">GitHub — prateekoke</div>
-          <div class="timeline-detail">Actively shipping projects, exploring real-time systems, and building an ML-powered news platform.</div>
-        </div>
-        <div class="timeline-item reveal reveal-delay-3">
-          <div class="timeline-period">Interests</div>
-          <div class="timeline-title">System design · UI/UX awareness</div>
-          <div class="timeline-sub">Engineering with intention</div>
-          <div class="timeline-detail">I believe the best engineers understand design, and the best products come from people who care about both.</div>
+          <div class="timeline-title">Business Development &amp; Creator Ops</div>
+          <div class="timeline-sub">Greater Noida / Delhi NCR &amp; Remote</div>
+          <div class="timeline-detail">Equipped with outreach, research, and landing-page fundamentals; ready to plug into an agency team across BD and Influencer Operations while growing hands-on in social and paid ads.</div>
         </div>
       </div>
     </div>
@@ -404,12 +386,12 @@
 <section id="contact" aria-label="Contact">
   <div class="container">
     <div class="contact-inner">
-      <p class="label reveal" style="margin-bottom:24px">05 — Let's talk</p>
+      <p class="label reveal" style="margin-bottom:24px">05 / Let's talk</p>
       <h2 class="contact-super" id="contactHeading">
         Ready when<br/><em>you are.</em>
       </h2>
       <p class="contact-sub reveal reveal-delay-2">
-        Whether you're hiring, collaborating, or just curious — my inbox is open.
+        Whether you're hiring, collaborating, or just want to connect, my inbox is open.
         I reply within 24 hours.
       </p>
       <div class="contact-links reveal reveal-delay-3">
@@ -421,16 +403,30 @@
             </button>
           </a>
         </div>
-        <a href="https://linkedin.com/in/prateek-gupta-78965326a" class="contact-link secondary" target="_blank" rel="noopener">
+        <a href="https://linkedin.com/in/prateek-gupta-78965326a" class="contact-link secondary" target="_blank" rel="noopener noreferrer">
           LinkedIn ↗
         </a>
-        <a href="https://github.com/prateekoke" class="contact-link secondary" target="_blank" rel="noopener">
-          GitHub ↗
+        <a href="./resume.html" class="contact-link secondary" target="_blank" rel="noopener">
+          Resume ↗
         </a>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Case Study Detail Modal (hidden until project card click) -->
+<div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" aria-hidden="true" data-lenis-prevent>
+  <div class="case-modal-backdrop" id="caseModalBackdrop"></div>
+  <div class="case-modal-panel" data-lenis-prevent>
+    <button class="case-modal-close" id="caseModalClose" aria-label="Close case study">✕</button>
+    <p class="label case-modal-eyebrow" id="caseModalEyebrow"></p>
+    <h3 class="case-modal-title" id="caseModalTitle"></h3>
+    <p class="case-modal-sub" id="caseModalSub"></p>
+    <div class="case-modal-metrics" id="caseModalMetrics"></div>
+    <div class="case-modal-body" id="caseModalBody"></div>
+    <div class="case-modal-tags" id="caseModalTags"></div>
+  </div>
+</div>
 
 <!-- ====================================================
      FOOTER
@@ -438,33 +434,15 @@
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <span class="footer-copy">© 2026 Prateek Gupta. Designed &amp; built with intention.</span>
+      <span class="footer-copy">© 2026 Prateek Gupta. Designed and built with intention.</span>
       <ul class="footer-links">
         <li><a href="tel:8840197323">+91 88401 97323</a></li>
-        <li><a href="https://github.com/prateekoke" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="./resume.html" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
     </div>
   </div>
 </footer>
-
-<script src="main.js"></script>
-
-<!-- PERF PATCH -->
-<script>
-(() => {
-  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
-  let ticking=false;
-  window.addEventListener('scroll',()=>{
-    if(!ticking){
-      requestAnimationFrame(()=>ticking=false);
-      ticking=true;
-    }
-  },{passive:true});
-})();
-</script>
 
 </body>
 </html>

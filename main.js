@@ -24,6 +24,7 @@
     mouse.active = true;
   }, { passive: true });
   window.addEventListener('touchmove', e => {
+    if (!e.touches || !e.touches.length) return;
     mouse.tx     = e.touches[0].clientX;
     mouse.ty     = e.touches[0].clientY;
     mouse.active = true;
@@ -44,9 +45,10 @@
     { fx:0.65, fy:0.35, r:440, h: 38, s:40, l: 6, amp:0.06, sp:0.000088 }, // warm amber — very subtle
   ];
 
-  /* ── CONSTELLATION NODES — drifting stars with web ───── */
-  const NODE_COUNT  = 88;
-  const LINK_DIST   = 148;  // max px distance to draw edge
+  /* ── CONSTELLATION NODES — scale down slightly on phones for smooth 60fps ── */
+  const isCompactViewport = W < 768;
+  const NODE_COUNT  = isCompactViewport ? 44 : 88;
+  const LINK_DIST   = isCompactViewport ? 115 : 148;  // max px distance to draw edge
   const MOUSE_REPEL = 110;  // px radius where mouse pushes nodes
   const nodes = [];
 
@@ -343,29 +345,34 @@ revealEls.forEach(el => revealObserver.observe(el));
 
 
 /* ============================================================
-   CUSTOM CURSOR
+   CUSTOM CURSOR (desktop pointer devices only)
    ============================================================ */
 const cursor = document.getElementById('cursor');
-let mx = 0, my = 0, cx = 0, cy = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-(function animateCursor() {
-  cx += (mx - cx) * 0.15;
-  cy += (my - cy) * 0.15;
-  cursor.style.left = cx + 'px';
-  cursor.style.top  = cy + 'px';
-  requestAnimationFrame(animateCursor);
-})();
-// Cursor hover — GSAP scale only (no CSS .big class — avoids conflicting transitions)
-document.querySelectorAll('a, button').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    gsap.to(cursor, { scale: 4.5, duration: 0.28, ease: 'power3.out',
-      background: 'rgba(43,89,255,0.08)', borderWidth: '1px', borderColor: 'rgba(43,89,255,0.3)' });
-  });
-  el.addEventListener('mouseleave', () => {
-    gsap.to(cursor, { scale: 1, duration: 0.38, ease: 'elastic.out(1,0.4)',
-      background: 'var(--accent)', borderWidth: '0px' });
-  });
-});
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (cursor && isFinePointer) {
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animateCursor() {
+    cx += (mx - cx) * 0.15;
+    cy += (my - cy) * 0.15;
+    cursor.style.left = cx + 'px';
+    cursor.style.top  = cy + 'px';
+    requestAnimationFrame(animateCursor);
+  })();
+  // Cursor hover — GSAP scale only (no CSS .big class — avoids conflicting transitions)
+  if (typeof gsap !== 'undefined') {
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        gsap.to(cursor, { scale: 4.5, duration: 0.28, ease: 'power3.out',
+          background: 'rgba(43,89,255,0.08)', borderWidth: '1px', borderColor: 'rgba(43,89,255,0.3)' });
+      });
+      el.addEventListener('mouseleave', () => {
+        gsap.to(cursor, { scale: 1, duration: 0.38, ease: 'elastic.out(1,0.4)',
+          background: 'var(--accent)', borderWidth: '0px' });
+      });
+    });
+  }
+}
 
 
 /* ============================================================
@@ -468,6 +475,48 @@ if (window.matchMedia('(max-width:600px)').matches) {
 
 
 /* ============================================================
+   SHARED CENTERED SECTION SCROLL HELPER (Desktop + Mobile)
+   ============================================================ */
+window.__scrollToCentered = function scrollToCentered(targetEl) {
+  if (!targetEl) return;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  let targetY = 0;
+  if (targetEl.id !== 'hero') {
+    const nav = document.getElementById('nav');
+    const navH = nav ? nav.offsetHeight : 72;
+    const vh = window.innerHeight;
+    const content = targetEl.querySelector('.container') || targetEl;
+    const rect = content.getBoundingClientRect();
+    const absTop = (window.scrollY || window.pageYOffset) + rect.top;
+    const contentH = rect.height;
+
+    if (contentH <= vh - navH - 24) {
+      // Section fits inside viewport: center it vertically in the screen
+      const usableTop = navH * 0.5;
+      targetY = absTop - usableTop - (vh - usableTop - contentH) / 2;
+    } else {
+      // Tall section (e.g. Skills/Projects on a phone): frame headline comfortably below nav
+      const topGap = Math.max(navH + 16, Math.round(vh * 0.13));
+      targetY = absTop - topGap;
+    }
+    targetY = Math.max(0, Math.min(maxScroll, Math.round(targetY)));
+  }
+
+  const lenisInst = window.__lenisInstance;
+  if (lenisInst) {
+    lenisInst.resize();
+    lenisInst.scrollTo(targetY, {
+      force: true,
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+  } else {
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  }
+};
+
+/* ============================================================
    NAV ACTIVE SECTION HIGHLIGHT — IntersectionObserver
    ============================================================ */
 (function initActiveNav() {
@@ -483,11 +532,10 @@ if (window.matchMedia('(max-width:600px)').matches) {
       if (entry.isIntersecting) {
         const id = entry.target.id;
         navLinks.forEach(a => {
-          if (a.dataset.nav === id) {
-            a.classList.add('nav-active');
-          } else {
-            a.classList.remove('nav-active');
-          }
+          a.classList.toggle('nav-active', a.dataset.nav === id);
+        });
+        document.querySelectorAll('.mobile-nav-link[data-mobile-nav]').forEach(a => {
+          a.classList.toggle('nav-active', a.getAttribute('href') === '#' + id);
         });
       }
     });
@@ -514,23 +562,23 @@ if (window.matchMedia('(max-width:600px)').matches) {
   overlay.innerHTML = `
     <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">✕</button>
 
-    <nav class="mobile-nav">
+    <div class="mobile-nav" role="navigation" aria-label="Mobile menu">
       <a href="#about"      class="mobile-nav-link" data-mobile-nav><span class="link-inner">About</span></a>
       <a href="#skills"     class="mobile-nav-link" data-mobile-nav><span class="link-inner">Skills</span></a>
       <a href="#projects"   class="mobile-nav-link" data-mobile-nav><span class="link-inner">Projects</span></a>
-      <a href="#experience" class="mobile-nav-link" data-mobile-nav><span class="link-inner">Education</span></a>
+      <a href="#experience" class="mobile-nav-link" data-mobile-nav><span class="link-inner">Background</span></a>
       <a href="#contact"    class="mobile-nav-link" data-mobile-nav><span class="link-inner">Contact</span></a>
-    </nav>
+    </div>
 
     <div class="mobile-menu-footer">
-      <a href="https://drive.google.com/file/d/1TPM_RB1WsPJZEs4BPhsrrx9Myh89MJ2e/view?usp=sharing"
+      <a href="./resume.html"
          class="mobile-resume-link" target="_blank" rel="noopener">
         Resume ↗
       </a>
       <div class="mobile-menu-social">
-        <a href="https://github.com/prateekoke" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:8840197323">Call</a>
         <div class="divider" aria-hidden="true"></div>
-        <a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://linkedin.com/in/prateek-gupta-78965326a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <div class="divider" aria-hidden="true"></div>
         <a href="mailto:prateekgupta0392@gmail.com">Email</a>
       </div>
@@ -552,6 +600,7 @@ if (window.matchMedia('(max-width:600px)').matches) {
     document.body.style.overflow = '';
     hamburger.setAttribute('aria-label', 'Open menu');
     hamburger.classList.remove('is-open');
+    if (window.__lenisInstance) window.__lenisInstance.resize();
   }
 
   hamburger.addEventListener('click', () => {
@@ -570,21 +619,12 @@ if (window.matchMedia('(max-width:600px)').matches) {
 
       closeMenu();
 
-      // Wait for overlay fade (350ms) before scrolling
+      // Wait for overlay fade (350ms) before scrolling centered
       setTimeout(() => {
         const targetEl = targetId ? document.getElementById(targetId) : null;
         if (!targetEl) return;
-
-        if (typeof lenis !== 'undefined' && lenis) {
-          lenis.scrollTo(targetEl, {
-            offset: -80,
-            duration: 1.4,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          });
-        } else {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 380); // slightly after the 350ms overlay transition
+        window.__scrollToCentered(targetEl);
+      }, 360);
     });
   });
 
@@ -647,6 +687,7 @@ if (window.matchMedia('(max-width:600px)').matches) {
       smoothTouch: false,
       syncTouch: false,
     });
+    window.__lenisInstance = lenis;
 
     // Hook Lenis into GSAP ticker for frame-perfect sync
     gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -658,10 +699,11 @@ if (window.matchMedia('(max-width:600px)').matches) {
 
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ── 2b. SMOOTH ANCHOR NAVIGATION — intercept all #hash links ── */
+  /* ── 2b. SMOOTH ANCHOR NAVIGATION — center target section on screen ── */
   document.addEventListener('click', (e) => {
     const anchor = e.target.closest('a[href^="#"]');
     if (!anchor) return;
+    if (anchor.hasAttribute('data-mobile-nav') || anchor.hasAttribute('data-case')) return;
 
     const targetId = anchor.getAttribute('href').slice(1);
     if (!targetId) return;
@@ -670,18 +712,7 @@ if (window.matchMedia('(max-width:600px)').matches) {
     if (!targetEl) return;
 
     e.preventDefault();
-
-    if (lenis) {
-      // Lenis handles the smooth scroll with its inertia curve
-      lenis.scrollTo(targetEl, {
-        offset: -80,          // account for fixed nav height
-        duration: 1.4,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      });
-    } else {
-      // Fallback if Lenis not loaded
-      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.__scrollToCentered(targetEl);
   });
 
 
@@ -1155,9 +1186,9 @@ if (window.matchMedia('(max-width:600px)').matches) {
   /* ── 8. CONTACT LINK HOVER — handled by general <a> cursor listener ── */
 
 
-  /* ── 9. SKILL TAG HOVER — cursor shrink (skill tags are spans, not <a>) ── */
+  /* ── 9. SKILL TAG HOVER — cursor shrink (desktop fine pointer only) ── */
   const cursorEl2 = document.getElementById('cursor');
-  if (cursorEl2 && typeof gsap !== 'undefined') {
+  if (cursorEl2 && isFinePointer && typeof gsap !== 'undefined') {
     document.querySelectorAll('.skill-tag').forEach(tag => {
       tag.addEventListener('mouseenter', () => {
         gsap.to(cursorEl2, { scale: 0.4, duration: 0.2, ease: 'power3.out',
@@ -1184,4 +1215,114 @@ if (window.matchMedia('(max-width:600px)').matches) {
     setTimeout(() => ScrollTrigger.refresh(), 300);
   }
 
+})();
+
+
+/* ============================================================
+   CASE STUDY MODAL - preserves page look, shows project notes
+   ============================================================ */
+(function initCaseStudyModal() {
+  const modal = document.getElementById('caseModal');
+  if (!modal) return;
+
+  const backdrop = document.getElementById('caseModalBackdrop');
+  const closeBtn = document.getElementById('caseModalClose');
+  const eyebrowEl = document.getElementById('caseModalEyebrow');
+  const titleEl = document.getElementById('caseModalTitle');
+  const subEl = document.getElementById('caseModalSub');
+  const metricsEl = document.getElementById('caseModalMetrics');
+  const bodyEl = document.getElementById('caseModalBody');
+  const tagsEl = document.getElementById('caseModalTags');
+
+  const CASES = {
+    outbound: {
+      eyebrow: '01 / Business Development',
+      title: 'Outbound Lead Generation',
+      sub: 'Leverage Remote · Jul 2026 to Nov 2026',
+      metrics: [
+        { val: '30+', label: 'Leads (month 1 launch)' },
+        { val: '40%+', label: 'LinkedIn acceptance (from <10%)' },
+        { val: '55%+', label: 'Email open rate (from ~20%)' },
+        { val: '6+', label: 'Sequences tested (6 active)' },
+      ],
+      points: [
+        'Built LinkedIn and cold email outbound workflows from scratch across Jul to Nov 2026 without a pre-existing sequence playbook.',
+        'Brought in 30+ qualified leads and 2 to 4 discovery calls in the opening month, testing 6+ outreach sequence variations to finalize 6 active sequences on weekly open and reply patterns.',
+        'Shared straightforward weekly progress updates and adjustments directly with leadership.',
+      ],
+      tags: ['Business Development', 'LinkedIn', 'Cold Email', 'A/B Testing', 'Weekly Reporting'],
+    },
+    agency: {
+      eyebrow: '02 / Agency Internship',
+      title: 'Client Landing Pages & Lead Gen',
+      sub: 'The 10X Agency (Internship) · May to Jun 2026',
+      metrics: [
+        { val: 'WordPress', label: 'Client landing pages' },
+        { val: '20+', label: 'Local businesses researched' },
+        { val: '2', label: 'Client niches (Real Estate & Interiors)' },
+      ],
+      points: [
+        'Worked on building responsive WordPress and Elementor landing pages for several real estate and interior design clients to capture inquiries cleanly.',
+        'Did competitor research to help sharpen agency pitch decks and positioning for prospective clients.',
+        'Supported local lead-gen campaigns targeting 20+ businesses with weak online presence and handled basic on-page SEO.',
+      ],
+      tags: ['WordPress', 'Elementor', 'Competitor Research', 'Lead Gen', 'On-Page SEO'],
+    },
+  };
+
+  function openModal(key) {
+    const data = CASES[key];
+    if (!data) return;
+
+    eyebrowEl.textContent = data.eyebrow;
+    titleEl.textContent = data.title;
+    subEl.textContent = data.sub;
+
+    metricsEl.innerHTML = data.metrics.map(m => `
+      <div class="case-metric">
+        <div class="case-metric-val serif">${m.val}</div>
+        <div class="case-metric-lbl">${m.label}</div>
+      </div>
+    `).join('');
+
+    bodyEl.innerHTML = `<ul>${data.points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+    tagsEl.innerHTML = data.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (window.location.hash && window.location.hash.startsWith('#case-')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search + '#projects');
+    }
+  }
+
+  function openFromHash() {
+    const hash = window.location.hash || '';
+    if (!hash.startsWith('#case-')) return;
+    const key = hash.slice('#case-'.length);
+    if (CASES[key]) {
+      openModal(key);
+    }
+  }
+
+  document.querySelectorAll('.project-item[data-case]').forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(card.dataset.case);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 })();
