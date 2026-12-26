@@ -134,8 +134,12 @@ nav, section, .marquee-section, footer {
   border: 1px solid transparent;
   pointer-events: auto;
   transition:
-    background-color 0.25s cubic-bezier(0.23,1,0.32,1),
-    border-color     0.25s cubic-bezier(0.23,1,0.32,1);
+    max-width     0.5s cubic-bezier(0.23,1,0.32,1),
+    border-radius 0.4s cubic-bezier(0.23,1,0.32,1),
+    background    0.4s cubic-bezier(0.23,1,0.32,1),
+    border-color  0.4s cubic-bezier(0.23,1,0.32,1),
+    padding       0.4s cubic-bezier(0.23,1,0.32,1),
+    box-shadow    0.4s cubic-bezier(0.23,1,0.32,1);
 }
 
 /* Scrolled state — shrink to centred capsule without expensive animated backdrop-blur */
@@ -548,21 +552,27 @@ footer { padding:32px 0; border-top:1px solid rgba(255,255,255,0.05); background
 /* ============================================================
    CURSOR DOT
    ============================================================ */
-/* Cursor — GSAP manages scale/color; CSS only sets base state */
+/* Cursor — outer .cursor tracks pointer on GPU; inner .cursor-dot handles GSAP scale/color */
 .cursor {
   position: fixed;
   top: 0;
   left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform;
+}
+.cursor-dot {
+  display: block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
   border: 0px solid rgba(43,89,255,0.3);
-  pointer-events: none;
-  z-index: 9999;
   transform: translate(-50%,-50%);
-  /* No CSS transition — rAF owns translate & GSAP owns scale */
-  will-change: transform, translate;
+  will-change: transform;
 }
 
 /* ============================================================

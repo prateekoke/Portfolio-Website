@@ -371,25 +371,38 @@ revealEls.forEach(el => revealObserver.observe(el));
    CUSTOM CURSOR (desktop pointer devices only)
    ============================================================ */
 const cursor = document.getElementById('cursor');
+const cursorDot = cursor ? (cursor.querySelector('.cursor-dot') || cursor) : null;
 const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 if (cursor && isFinePointer) {
-  let mx = 0, my = 0, cx = 0, cy = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  let mx = 0, my = 0, cx = 0, cy = 0, hasMoved = false;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    if (!hasMoved) {
+      cx = mx;
+      cy = my;
+      cursor.style.opacity = '1';
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      hasMoved = true;
+    }
+  }, { passive: true });
   (function animateCursor() {
-    cx += (mx - cx) * 0.18;
-    cy += (my - cy) * 0.18;
-    cursor.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
+    if (hasMoved) {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    }
     requestAnimationFrame(animateCursor);
   })();
-  // Cursor hover — GSAP scale only (no CSS .big class — avoids conflicting transitions)
-  if (typeof gsap !== 'undefined') {
+  // Cursor hover — GSAP scales inner .cursor-dot only so #cursor translation never accumulates offsets
+  if (typeof gsap !== 'undefined' && cursorDot) {
     document.querySelectorAll('a, button').forEach(el => {
       el.addEventListener('mouseenter', () => {
-        gsap.to(cursor, { scale: 4.5, duration: 0.28, ease: 'power3.out',
+        gsap.to(cursorDot, { scale: 4.5, duration: 0.28, ease: 'power3.out',
           background: 'rgba(43,89,255,0.08)', borderWidth: '1px', borderColor: 'rgba(43,89,255,0.3)' });
       });
       el.addEventListener('mouseleave', () => {
-        gsap.to(cursor, { scale: 1, duration: 0.38, ease: 'elastic.out(1,0.4)',
+        gsap.to(cursorDot, { scale: 1, duration: 0.38, ease: 'elastic.out(1,0.4)',
           background: 'var(--accent)', borderWidth: '0px' });
       });
     });
@@ -1003,15 +1016,15 @@ window.__scrollToCentered = function scrollToCentered(targetEl) {
 
 
   /* ── 15. CURSOR — upgrade to follow with momentum ─────────── */
-  // The existing cursor already uses rAF lerp — enhance big state
-  const cursorEl = document.getElementById('cursor');
-  if (cursorEl) {
+  // Outer #cursor handles position; inner .cursor-dot handles GSAP scale states
+  const cursorDotEl = document.querySelector('#cursor .cursor-dot');
+  if (cursorDotEl) {
     document.querySelectorAll('.project-arrow').forEach(el => {
       el.closest('.project-item')?.addEventListener('mouseenter', () => {
-        gsap.to(cursorEl, { scale: 3, duration: 0.3, ease: 'power3.out' });
+        gsap.to(cursorDotEl, { scale: 3, duration: 0.3, ease: 'power3.out' });
       });
       el.closest('.project-item')?.addEventListener('mouseleave', () => {
-        gsap.to(cursorEl, { scale: 1, duration: 0.4, ease: 'elastic.out(1,0.5)' });
+        gsap.to(cursorDotEl, { scale: 1, duration: 0.4, ease: 'elastic.out(1,0.5)' });
       });
     });
   }
@@ -1183,15 +1196,15 @@ window.__scrollToCentered = function scrollToCentered(targetEl) {
 
 
   /* ── 9. SKILL TAG HOVER — cursor shrink (desktop fine pointer only) ── */
-  const cursorEl2 = document.getElementById('cursor');
-  if (cursorEl2 && isFinePointer && typeof gsap !== 'undefined') {
+  const cursorDotEl2 = document.querySelector('#cursor .cursor-dot');
+  if (cursorDotEl2 && isFinePointer && typeof gsap !== 'undefined') {
     document.querySelectorAll('.skill-tag').forEach(tag => {
       tag.addEventListener('mouseenter', () => {
-        gsap.to(cursorEl2, { scale: 0.4, duration: 0.2, ease: 'power3.out',
+        gsap.to(cursorDotEl2, { scale: 0.4, duration: 0.2, ease: 'power3.out',
           background: 'var(--accent)' });
       });
       tag.addEventListener('mouseleave', () => {
-        gsap.to(cursorEl2, { scale: 1, duration: 0.35, ease: 'elastic.out(1,0.4)',
+        gsap.to(cursorDotEl2, { scale: 1, duration: 0.35, ease: 'elastic.out(1,0.4)',
           background: 'var(--accent)' });
       });
     });
