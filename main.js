@@ -1101,23 +1101,25 @@ window.__scrollToCentered = function scrollToCentered(targetEl) {
 
 
   /* ── 3. ABOUT TEXT — clean fade+rise, no DOM mutation ── */
-  document.querySelectorAll('.about-text').forEach((para, i) => {
-    gsap.fromTo(para,
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.65,
-        ease: 'power3.out',
-        delay: i * 0.12,
-        scrollTrigger: {
-          trigger: para,
-          start: 'top 86%',
-          once: true,
-        },
-      }
-    );
-  });
+  if (typeof gsap !== 'undefined') {
+    document.querySelectorAll('.about-text').forEach((para, i) => {
+      gsap.fromTo(para,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          delay: i * 0.12,
+          scrollTrigger: {
+            trigger: para,
+            start: 'top 86%',
+            once: true,
+          },
+        }
+      );
+    });
+  }
 
 
   /* ── 4. SECTION HEADING ACCENT LINE ─────────────────────── */
@@ -1244,26 +1246,9 @@ window.__scrollToCentered = function scrollToCentered(targetEl) {
   const tagsEl = document.getElementById('caseModalTags');
 
   const CASES = {
-    outbound: {
-      eyebrow: '01 / Business Development',
-      title: 'Outbound Lead Generation',
-      sub: 'Leverage Remote · Jul 2026 to Nov 2026',
-      metrics: [
-        { val: '30+', label: 'Leads (month 1 launch)' },
-        { val: '40%+', label: 'LinkedIn acceptance (from <10%)' },
-        { val: '60%', label: 'Email open rate (from 15%)' },
-        { val: '6+', label: 'Sequences tested (6 active)' },
-      ],
-      points: [
-        'Built LinkedIn and cold email outbound workflows from scratch across Jul to Nov 2026 without a pre-existing sequence playbook.',
-        'Brought in 30+ qualified leads and 2 to 4 discovery calls in the opening month, testing 6+ outreach sequence variations to finalize 6 active sequences on weekly open and reply patterns.',
-        'Shared straightforward weekly progress updates and adjustments directly with leadership.',
-      ],
-      tags: ['Business Development', 'LinkedIn', 'Cold Email', 'A/B Testing', 'Weekly Reporting'],
-    },
     agency: {
-      eyebrow: '02 / Agency Internship',
-      title: 'Client Landing Pages & Lead Gen',
+      eyebrow: '01 / Marketing & Brand Support',
+      title: 'Client Landing Pages & Positioning',
       sub: 'The 10X Agency (Internship) · May to Jun 2026',
       metrics: [
         { val: 'WordPress', label: 'Client landing pages' },
@@ -1271,11 +1256,28 @@ window.__scrollToCentered = function scrollToCentered(targetEl) {
         { val: '2', label: 'Client niches (Real Estate & Interiors)' },
       ],
       points: [
-        'Worked on building responsive WordPress and Elementor landing pages for several real estate and interior design clients to capture inquiries cleanly.',
-        'Did competitor research to help sharpen agency pitch decks and positioning for prospective clients.',
-        'Supported local lead-gen campaigns targeting 20+ businesses with weak online presence and handled basic on-page SEO.',
+        'Built responsive WordPress and Elementor landing pages for real estate and interior design clients so incoming visitors understood the offer and inquiry CTA clearly.',
+        'Looked at competitor sites and messaging angles to support client pitch decks and show clearer ways to differentiate services.',
+        'Supported local lead-generation outreach to 20+ businesses and cleaned up basic on-page SEO (headings, titles, page structure).',
       ],
-      tags: ['WordPress', 'Elementor', 'Competitor Research', 'Lead Gen', 'On-Page SEO'],
+      tags: ['Landing Pages', 'Competitor Research', 'Brand Positioning', 'On-Page SEO', 'WordPress'],
+    },
+    outbound: {
+      eyebrow: '02 / Messaging & Growth',
+      title: 'Outbound Messaging & Lead Gen',
+      sub: 'Leverage Remote · Jul 2026 to Nov 2026',
+      metrics: [
+        { val: '30+', label: 'Leads (month 1 launch)' },
+        { val: '40%+', label: 'LinkedIn acceptance (from <10%)' },
+        { val: '60%', label: 'Email open rate (from 15%)' },
+        { val: '6+', label: 'Messaging tests (6 active)' },
+      ],
+      points: [
+        'Set up LinkedIn and cold email outbound workflows from zero across Jul to Nov 2026 without a ready-made playbook.',
+        'Brought in 30+ qualified leads and 2 to 4 discovery calls in the opening month, testing 6+ copy variations to keep 6 active sequences running on weekly open and reply trends.',
+        'Kept communication simple and transparent with weekly progress check-ins directly with leadership.',
+      ],
+      tags: ['A/B Copy Testing', 'Outbound Messaging', 'LinkedIn & Email', 'Weekly Tracking'],
     },
   };
 
