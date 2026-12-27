@@ -1,6 +1,6 @@
 @page {
   size: A4;
-  margin: 10mm 11mm;
+  margin: 13mm 11mm;
 }
 
 * {
@@ -11,8 +11,8 @@
 
 body {
   font-family: "Times New Roman", Georgia, serif;
-  font-size: 9.7pt;
-  line-height: 1.30;
+  font-size: 10.1pt;
+  line-height: 1.37;
   color: #000000;
   background: #06060a;
 }
@@ -88,10 +88,10 @@ body {
 }
 
 .header-links {
-  font-size: 9pt;
-  padding: 2px 0 4.5px;
+  font-size: 9.1pt;
+  padding: 2.5px 0 5px;
   border-top: 1.4px solid #000000;
-  margin-top: 2px;
+  margin-top: 2.5px;
   color: #000000;
 }
 
@@ -115,16 +115,16 @@ body {
   color: #000000;
   text-align: center;
   font-weight: 700;
-  font-size: 9.4pt;
+  font-size: 9.6pt;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  padding: 2.8px 7px;
+  padding: 4px 8px;
   border-top: 1.2px solid #000000;
   border-bottom: 1px solid #000000;
 }
 
 .section-body td {
-  padding: 5px 8.5px;
+  padding: 7px 9.5px;
   border-bottom: 1px solid #000000;
   vertical-align: top;
   background: #ffffff;
@@ -134,7 +134,7 @@ body {
   background: #ffffff;
   color: #000000;
   font-weight: 700;
-  padding: 3.6px 8.5px;
+  padding: 5px 9.5px;
   border-top: 1px solid #000000;
   border-bottom: 1px solid #000000;
 }
@@ -144,7 +144,7 @@ body {
   justify-content: space-between;
   align-items: baseline;
   width: 100%;
-  font-size: 9.5pt;
+  font-size: 9.8pt;
 }
 
 .role-grid .left { width: 34%; text-align: left; }
@@ -153,12 +153,12 @@ body {
 
 ul.bullets {
   list-style-type: disc;
-  padding-left: 15px;
+  padding-left: 16px;
   margin: 0;
 }
 
 ul.bullets li {
-  margin-bottom: 2.5px;
+  margin-bottom: 4.5px;
   text-align: left;
 }
 
@@ -174,10 +174,10 @@ ul.bullets li:last-child {
 .inner-table th,
 .inner-table td {
   border: 1px solid #000000;
-  padding: 4.2px 8px;
+  padding: 5.5px 9px;
   vertical-align: top;
   text-align: left;
-  font-size: 9.3pt;
+  font-size: 9.7pt;
   background: #ffffff;
   color: #000000;
 }
@@ -199,20 +199,11 @@ ul.bullets li:last-child {
 .edu-table .col-inst { width: 52%; }
 .edu-table .col-score { width: 24%; font-weight: 700; }
 
-.proj-table .proj-label {
-  width: 22%;
-  font-weight: 700;
-}
-
-.proj-table .proj-val {
-  width: 78%;
-}
-
 .cv-footer {
   text-align: center;
-  font-size: 8.6pt;
+  font-size: 8.8pt;
   color: #000000;
-  padding-top: 5px;
+  padding-top: 6px;
   margin-top: 0;
 }
 
@@ -251,10 +242,8 @@ ul.bullets li:last-child {
     width: 100%;
     text-align: left;
   }
-  .skills-table .sk-label,
-  .proj-table .proj-label { width: 30%; }
-  .skills-table .sk-val,
-  .proj-table .proj-val { width: 70%; }
+  .skills-table .sk-label { width: 30%; }
+  .skills-table .sk-val { width: 70%; }
   .edu-table .col-qual { width: 28%; }
   .edu-table .col-inst { width: 44%; }
   .edu-table .col-score { width: 28%; }
