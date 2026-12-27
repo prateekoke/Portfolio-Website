@@ -3,36 +3,39 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
 <title>Prateek Gupta | Marketing, Brand &amp; Growth</title>
 <meta name="description" content="BCA graduate (2026) with early experience in client landing pages, competitor research, outreach testing, and digital marketing. Open to marketing, brand, and influencer roles."/>
+<link rel="canonical" href="https://portfolio-website-prateekoke.vercel.app/"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia%2C serif' font-size='13' font-weight='700' fill='%235b6cf9'%3EPG%3C/text%3E%3C/svg%3E"/>
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306060a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Georgia%2C serif' font-size='13' font-weight='700' fill='%235b6cf9'%3EPG%3C/text%3E%3C/svg%3E"/>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
+<link rel="apple-touch-icon" href="./favicon.svg"/>
 <meta property="og:title" content="Prateek Gupta | Marketing, Brand &amp; Growth"/>
 <meta property="og:description" content="BCA graduate (2026) with early experience in client landing pages, competitor research, outreach testing, and digital marketing. Open to marketing, brand, and influencer roles."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://portfolio-website-prateekoke.vercel.app/"/>
-<meta property="og:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.png"/>
+<meta property="og:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.jpg"/>
 <meta property="og:image:width" content="1390"/>
 <meta property="og:image:height" content="1322"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Prateek Gupta | Marketing, Brand &amp; Growth"/>
 <meta name="twitter:description" content="BCA graduate (2026) with early experience in client landing pages, competitor research, outreach testing, and digital marketing. Open to marketing, brand, and influencer roles."/>
-<meta name="twitter:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.png"/>
+<meta name="twitter:image" content="https://portfolio-website-prateekoke.vercel.app/prateek.jpg"/>
 <meta name="theme-color" content="#06060a"/>
 <link rel="preload" as="image" href="prateek.webp" type="image/webp"/>
-<!-- Motion libraries (deferred for faster first paint) -->
-<script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<!-- Motion libraries (deferred + SRI verified for faster, hardened load) -->
+<script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
 <script defer src="main.js"></script>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
+<a href="#about" class="skip-link">Skip to content</a>
 
-<!-- Fixed animated background canvas -->
 <!-- Scroll progress bar -->
 <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -58,11 +61,11 @@
       <li><a href="#experience" data-nav="experience">Background</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
-    <a href="./resume.html" class="nav-cta" target="_blank" rel="noopener">
+    <a href="./resume.html" class="nav-cta" target="_blank" rel="noopener noreferrer">
       Resume
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 9L9 1M9 1H2M9 1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </a>
-    <button class="nav-hamburger" aria-label="Open menu" id="hamburger">
+    <button type="button" class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" id="hamburger">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -77,7 +80,7 @@
   <div class="hero-photo-bg">
     <picture>
       <source srcset="prateek.webp" type="image/webp"/>
-      <img src="prateek.png" alt="Prateek Gupta" width="1390" height="1322" loading="eager" fetchpriority="high" decoding="async"/>
+      <img src="prateek.jpg" alt="Prateek Gupta" width="1390" height="1322" loading="eager" fetchpriority="high" decoding="async"/>
     </picture>
   </div>
 
@@ -87,8 +90,8 @@
       <span class="label">Open to marketing, brand &amp; influencer roles</span>
     </div>
     <h1>
-      <div class="hero-name">Prateek <em>Gupta</em></div>
-      <div class="hero-role">Growth <span class="accent-word">&amp;</span> Marketing</div>
+      <span class="hero-name">Prateek <em>Gupta</em></span>
+      <span class="hero-role">Growth <span class="accent-word">&amp;</span> Marketing</span>
     </h1>
     <div class="hero-bottom">
       <p class="hero-desc">
@@ -156,6 +159,7 @@
         <h2>
           Clear messaging<br/>meets <em>practical<br/>work.</em>
         </h2>
+        <span class="section-heading-line reveal" aria-hidden="true"></span>
         <p class="about-text reveal reveal-delay-2">
           I'm a <strong>digital marketing and business development</strong> graduate from Kanpur, UP, having
           finished my BCA at Galgotias University in Greater Noida (2026). Building websites
@@ -172,27 +176,9 @@
         <div class="photo-frame reveal reveal-delay-1">
           <picture>
             <source srcset="prateek.webp" type="image/webp"/>
-            <img src="prateek.png" alt="Prateek Gupta portrait" width="1390" height="1322" loading="lazy" decoding="async"/>
+            <img src="prateek.jpg" alt="Prateek Gupta portrait" width="1390" height="1322" loading="lazy" decoding="async"/>
           </picture>
           <div class="photo-overlay" aria-hidden="true"></div>
-        </div>
-        <div class="about-stats reveal reveal-delay-2">
-          <div class="stat-item">
-            <div class="stat-num" data-count="30">0</div>
-            <div class="stat-label">Leads in month 1</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">60%</div>
-            <div class="stat-label">Email open rate</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">6+</div>
-            <div class="stat-label">Messaging tests</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" data-count="7.5">0</div>
-            <div class="stat-label">CGPA (BCA ’26)</div>
-          </div>
         </div>
       </div>
     </div>
@@ -239,6 +225,7 @@
           <span class="skill-tag">Landing Pages</span>
           <span class="skill-tag">On-Page SEO</span>
           <span class="skill-tag">HTML &amp; CSS</span>
+          <span class="skill-tag">UI/UX Basics</span>
         </div>
       </div>
       <div class="skill-group reveal">
@@ -251,7 +238,7 @@
           <span class="skill-tag">Discovery Calls</span>
         </div>
       </div>
-      <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group skill-group-wide reveal reveal-delay-1">
         <div class="skill-group-label">Currently learning</div>
         <div class="skill-tags">
           <span class="skill-tag">Meta Ads Manager</span>
@@ -259,16 +246,6 @@
           <span class="skill-tag">Google Analytics</span>
           <span class="skill-tag">Campaign Briefs</span>
           <span class="skill-tag">Content Calendars</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-2">
-        <div class="skill-group-label">How I work</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Consistent</span>
-          <span class="skill-tag">Fast learner</span>
-          <span class="skill-tag">UI/UX aware</span>
-          <span class="skill-tag">Takes feedback</span>
-          <span class="skill-tag">Clear writer</span>
         </div>
       </div>
     </div>
@@ -291,7 +268,7 @@
     </div>
     <div class="project-list">
       <a href="#case-agency" data-case="agency" data-magnetic
-         class="project-item reveal" aria-label="Client Websites and Brand Support at The 10X Agency">
+         class="project-item reveal" aria-haspopup="dialog" aria-label="Client Websites and Brand Support at The 10X Agency">
         <span class="project-num serif"><span>01</span></span>
         <div class="project-info">
           <div class="project-title">Client Landing Pages &amp; Brand Support (The 10X Agency)</div>
@@ -307,7 +284,7 @@
         <span class="project-arrow" aria-hidden="true">↗</span>
       </a>
       <a href="#case-outbound" data-case="outbound" data-magnetic
-         class="project-item reveal reveal-delay-1" aria-label="Outbound Messaging and Lead Gen at Leverage Remote">
+         class="project-item reveal reveal-delay-1" aria-haspopup="dialog" aria-label="Outbound Messaging and Lead Gen at Leverage Remote">
         <span class="project-num serif"><span>02</span></span>
         <div class="project-info">
           <div class="project-title">Outbound Messaging &amp; Lead Gen (Leverage Remote)</div>
@@ -330,7 +307,7 @@
      ==================================================== -->
 <section id="experience" aria-label="Experience and education">
   <div class="container">
-    <p class="label reveal" style="margin-bottom:48px">04 / Background</p>
+    <p class="label reveal exp-eyebrow">04 / Background</p>
     <div class="exp-grid">
       <div class="exp-col">
         <h3>Experience</h3>
@@ -372,7 +349,7 @@
 <section id="contact" aria-label="Contact">
   <div class="container">
     <div class="contact-inner">
-      <p class="label reveal" style="margin-bottom:24px">05 / Let's talk</p>
+      <p class="label reveal contact-eyebrow">05 / Let's talk</p>
       <h2 class="contact-super" id="contactHeading">
         Ready when<br/><em>you are.</em>
       </h2>
@@ -382,17 +359,18 @@
       </p>
       <div class="contact-links reveal reveal-delay-3">
         <div class="contact-email-row">
-          <a href="mailto:prateekgupta0392@gmail.com" class="contact-link primary">
+          <a href="mailto:prateekgupta0392@gmail.com" class="contact-email-link">
             prateekgupta0392@gmail.com
-            <button class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address" title="Copy email">
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 10V2.5A.5.5 0 0 1 2.5 2H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-            </button>
           </a>
+          <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address" title="Copy email">
+            <svg class="icon-copy" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 10V2.5A.5.5 0 0 1 2.5 2H10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <svg class="icon-check" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 7l3 3 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
         <a href="https://www.linkedin.com/in/prateekoke/" class="contact-link secondary" target="_blank" rel="noopener noreferrer">
           LinkedIn ↗
         </a>
-        <a href="./resume.html" class="contact-link secondary" target="_blank" rel="noopener">
+        <a href="./resume.html" class="contact-link secondary" target="_blank" rel="noopener noreferrer">
           Resume ↗
         </a>
       </div>
@@ -400,11 +378,41 @@
   </div>
 </section>
 
+<!-- Mobile Menu Overlay (static markup, zero runtime HTML injection) -->
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+  <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+
+  <nav class="mobile-nav" aria-label="Mobile menu">
+    <a href="#about"      class="mobile-nav-link" data-mobile-nav><span class="link-inner">About</span></a>
+    <a href="#skills"     class="mobile-nav-link" data-mobile-nav><span class="link-inner">Skills</span></a>
+    <a href="#projects"   class="mobile-nav-link" data-mobile-nav><span class="link-inner">Projects</span></a>
+    <a href="#experience" class="mobile-nav-link" data-mobile-nav><span class="link-inner">Background</span></a>
+    <a href="#contact"    class="mobile-nav-link" data-mobile-nav><span class="link-inner">Contact</span></a>
+  </nav>
+
+  <div class="mobile-menu-footer">
+    <a href="./resume.html" class="mobile-resume-link" target="_blank" rel="noopener noreferrer">
+      Resume ↗
+    </a>
+    <div class="mobile-menu-social">
+      <a href="tel:8840197323">Call</a>
+      <div class="divider" aria-hidden="true"></div>
+      <a href="https://www.linkedin.com/in/prateekoke/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <div class="divider" aria-hidden="true"></div>
+      <a href="mailto:prateekgupta0392@gmail.com">Email</a>
+    </div>
+  </div>
+</div>
+
 <!-- Case Study Detail Modal (hidden until project card click) -->
 <div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" aria-hidden="true" data-lenis-prevent>
   <div class="case-modal-backdrop" id="caseModalBackdrop"></div>
   <div class="case-modal-panel" data-lenis-prevent>
-    <button class="case-modal-close" id="caseModalClose" aria-label="Close case study">✕</button>
+    <button type="button" class="case-modal-close" id="caseModalClose" aria-label="Close case study">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2L12 12M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
     <p class="label case-modal-eyebrow" id="caseModalEyebrow"></p>
     <h3 class="case-modal-title" id="caseModalTitle"></h3>
     <p class="case-modal-sub" id="caseModalSub"></p>
@@ -423,7 +431,7 @@
       <span class="footer-copy">© 2026 Prateek Gupta. Designed and built with intention.</span>
       <ul class="footer-links">
         <li><a href="tel:8840197323">+91 88401 97323</a></li>
-        <li><a href="./resume.html" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="./resume.html" target="_blank" rel="noopener noreferrer">Resume</a></li>
         <li><a href="https://www.linkedin.com/in/prateekoke/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
     </div>
