@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portfolio-website-prateekoke.vercel.app/sitemap.xml
